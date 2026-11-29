@@ -48,6 +48,8 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 **Nota (27/11/2026, sera):** volto reale a confronto con Flow — shared 3.0.2, Vogue 5.0.2 (`Vogue_502.py`), Atelier 3.0.4 (`Atelier_304.py`), Surprise 3.0.2 (`Surprise_302.py`); lanciatori aggiornati. Vedi sezione 2unquadragesima.
 
+**Nota (29/11/2026):** location di Surprise — `LOCATION_POOL` 254 → 181, Surprise 3.0.3 (`Surprise_303.py`); lanciatore `surprise.py` aggiornato. Vedi sezione 2quattuorquadragesima.
+
 **Nota (28/11/2026, sera):** disegni nello stile originale — shared 3.0.4, Atelier 3.0.6 (`Atelier_306.py`), Vogue 5.0.3 (`Vogue_503.py`); lanciatori `atelier.py` e `vogue.py` aggiornati. Vedi sezione 2triquadragesima.
 
 **Nota (28/11/2026):** tessuti trasparenti — shared 3.0.3, Atelier 3.0.5 (`Atelier_305.py`); lanciatore `atelier.py` aggiornato. Vedi sezione 2duoquadragesima.
@@ -83,7 +85,7 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 | `Architect_400.py` | **4.0.0** | homely-annabelle/thearchitect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Atelier_306.py` | **3.0.6** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Surprise_302.py` | **3.0.2** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Surprise_303.py` | **3.0.3** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
 **Totale chiavi API: 10** (Atelier 5 + Vogue 2 + Architect 1 + Filtro 1 + Surprise 1) — tutte e 10 confermate su progetti Google Cloud distinti il 04/07 (vedi sezione 2quinquies). Prima di quella verifica, Filtro e Surprise condividevano la stessa chiave fisica per un errore di assegnazione: risolto.
 
@@ -92,6 +94,16 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota versioning (corretta il 10/07):** il numero nel nome file **corrisponde sempre esattamente** alla VERSION interna, senza punti (es. `2.0.4` → `Atelier_204.py`, `3.0.2` → `Architect_302.py`) — non è un contatore progressivo indipendente. Su un salto di versione non incrementale (es. `2.0.6` → `3.0.0`), il nome file deve riflettere il nuovo numero di versione per intero, non "il prossimo della sequenza". Vedi sezione 2duodecies per il dettaglio dell'errore fatto e corretto in questa data.
 
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
+
+---
+
+## 2quattuorquadragesima. SESSIONE 29/11/2026 — LOCATION DI SURPRISE MENO ICONICHE RIMOSSE (SURPRISE 3.0.3)
+
+*Richiesta di Walter.* Analizzare le location di Surprise e togliere quelle meno iconiche o riconoscibili. *Decisioni (domande fatte prima di scrivere):* analisi su tutto il pool, doppioni compresi; taglio deciso (60-80 voci); Portogallo con lo stesso criterio degli altri paesi; conteggi aggiornati da Claude.
+
+*Cosa è cambiato.* **Surprise 3.0.3** (`Surprise_303.py`, `surprise.py` aggiornato): `LOCATION_POOL` da 254 a **181** (verificato con `len()` e con nomi e descrizioni tutti distinti). Tolte 73 voci (annunciate 74 per un errore di conto di Claude: nel resto del mondo erano 17, non 18). Italia (14): Gran Sasso, Scanno, Pentedattilo, Procida, Alpe di Siusi, San Giorgio Maggiore, Sirmione, Orvieto, Volterra, Langhe, Cala Goloritzé, Ravenna, Sacra di San Michele, Capo Vaticano. Portogallo (26): Graça, LX Factory, Ribeira, Castello Moresco, Monserrate, Óbidos, Praia da Marinha, Sagres, Comporta, Tavira, cappella delle Ossa, tempio di Évora, Tomar, Viana do Castelo, Pico do Arieiro, Levada, mercato dei fiori, Ponta de São Lourenço, Faial, Furnas, Flores, Lagoa do Fogo, Porto Pim, Arrábida, Douro nella nebbia (doppione), Almourol. Resto del mondo (17): Cap Ferrat, Palais Royal, Cotswolds, Rothenburg, Ronda, Bratislava, Ljubljana, Chicago, Vancouver, Guanajuato, Fernando de Noronha, Colonia del Sacramento, Ibo, Chiang Mai, Tongariro, Fiji, Samoa. Fantascienza e film (16): pianeta alieno generico, Vulcano, "Organa/holodeck" (errata), LSD, Alien (hive ed Engineer), Lost in Space (tre), Lost (Stazione Cigno e giungla), Predator (nave madre e Los Angeles), Transformers (Cybertron e Sector Seven), Fantasia. Nessuna modifica di logica: il pool si usa per contenuto (non per indice), il conteggio di `/info` è calcolato da `len()`. `/pride` e gli altri pool invariati. Rollback: `Surprise_302.py` da Git.
+
+*Verificato offline:* pyflakes pulito; il bot si importa con 181 voci uniche; restano Alien (2), Lost (1), Predator (1), Transformers (1), Douro (1). **Non ancora testato in produzione.**
 
 ---
 
@@ -1145,7 +1157,7 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 - **v2.0.1 (12/07):** analisi location da foto (`handle_location_photo`) era limitata a un paragrafo di massimo 50 parole — troppo corta secondo Walter, che voleva lo stesso livello di dettaglio di Architect. Riscritto `location_prompt` con la stessa struttura a sezioni (BACKGROUND/LIGHTING/CAMERA/MOOD, senza SUBJECT/OUTFIT — esclusi di proposito, l'outfit lo genera Surprise altrove). Messaggio di conferma non più troncato a 200 caratteri. Colto anche un bug adiacente: `mime_type` hardcoded a `"image/jpeg"` → sostituito con `detect_mime_type()`. Vedi sezione 2quindecies. **Non ancora testato in produzione.**
 - **v2.0.0 (20/06):** Fix #8, il bug più grave trovato in questa sessione di audit — `idx` nel `callback_data` di location/outfit era risolto contro il pool COMPLETO, ma la tastiera mostrata usa un pool FILTRATO (esclude voci già usate in sessione). Dal secondo giro in sessione, il bot selezionava silenziosamente una location/outfit diversa da quella cliccata — nessun crash, nessun errore visibile. Fix: introdotto `shown_pool[uid][step]`, applicato sia alla selezione che al cambio pagina (`pg_`). Aggiunto guard esplicito contro `IndexError` su tastiere obsolete.
 
-Pool locale di location (254, verificato via `len(LOCATION_POOL)` — l'etichetta "260" usata storicamente in questo documento e nell'Excel era sbagliata, corretta il 13/07, sezione 2sedecies) e outfit per la generazione principale (zero call Gemini per la selezione in sé). C'è anche una funzione opzionale per acquisire una location da foto (`handle_location_photo`, non `analyze_scene()` di shared — un prompt dedicato solo scena/ambiente, vedi v2.0.1) usata quando l'utente vuole una location specifica invece del pool random. `/pride` + `/flag` per mosaici Pride a 6 pannelli, zero call Gemini per quei comandi specifici. Pipeline normale: pool random → `review_and_fix` (1 call) → prompt.
+Pool locale di location (181 dal 29/11/2026, sezione 2quattuorquadragesima; erano 254, verificato via `len(LOCATION_POOL)` — l'etichetta "260" usata storicamente in questo documento e nell'Excel era sbagliata, corretta il 13/07, sezione 2sedecies) e outfit per la generazione principale (zero call Gemini per la selezione in sé). C'è anche una funzione opzionale per acquisire una location da foto (`handle_location_photo`, non `analyze_scene()` di shared — un prompt dedicato solo scena/ambiente, vedi v2.0.1) usata quando l'utente vuole una location specifica invece del pool random. `/pride` + `/flag` per mosaici Pride a 6 pannelli, zero call Gemini per quei comandi specifici. Pipeline normale: pool random → `review_and_fix` (1 call) → prompt.
 
 **Comandi:** `/start` · `/flag` · `/pride` · `/help` · `/info` · `/shared` · `/lastprompt`
 

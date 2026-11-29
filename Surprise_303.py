@@ -105,8 +105,14 @@ from shared300 import valeria_face, VALERIA_BODY_STRONG, VALERIA_WATERMARK
 # (riepilogo "Body" mostrato in chat e corpo del mosaico /flag: "defined narrow waist, shapely
 # hips, slim firm toned figure"). /pride (Walter, Carlotta, Fufos, Fritz) NON è stato toccato,
 # per decisione di Walter. Rollback: Surprise_300.py da Git.
-VERSION = "3.0.2"
-VERSION_DATE = "27/11/2026"
+# CHANGELOG 3.0.3 (29/11/2026): LOCATION_POOL ridotto da 254 a 181 voci, su richiesta di Walter: via le
+# location meno iconiche o riconoscibili (14 Italia, 26 Portogallo, 17 resto del mondo) e 16 voci di
+# fantascienza/film (compresa "Organa, Star Trek holodeck", errata, e un doppione del Douro). Restano
+# almeno una voce per Alien, Lost in Space, Lost, Predator e Transformers. Nessuna modifica alla
+# logica: il pool si usa per contenuto, non per indice. /pride e gli altri pool invariati.
+# Rollback: Surprise_302.py da Git.
+VERSION = "3.0.3"
+VERSION_DATE = "29/11/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -127,28 +133,21 @@ executor = ThreadPoolExecutor(max_workers=4)
 LOCATION_POOL = [
 
     # ══ 🇮🇹 ITALIA ═════════════════════════════════════════
-    ("🇮🇹 · Gran Sasso, borgo in pietra", "Santo Stefano di Sessanio, Abruzzo, ancient hilltop stone village, Gran Sasso mountain backdrop, narrow medieval alleyways, warm golden hour light"),
-    ("🇮🇹 · Scanno, lago a cuore", "Lago di Scanno, Abruzzo, heart-shaped glacial lake visible from above, medieval village perched above water, early morning mist over surface"),
     ("🇮🇹 · Matera, sassi e chiese rupestri", "Matera, Basilicata, UNESCO cave city, ancient sassi carved into ravine, rupestrian churches, golden limestone glowing at sunset, dramatic canyon below"),
     ("🇮🇹 · Maratea, Cristo sul Tirreno", "Maratea, Basilicata, Cristo Redentore statue on Monte San Biagio, panoramic Tyrrhenian sea view, dramatic cliff coastline, white marble Christ figure"),
     ("🇮🇹 · Tropea, scogliera e spiaggia bianca", "Tropea, Calabria, hilltop town perched on sheer sandstone cliffs above white sandy beach, crystal turquoise Tyrrhenian sea, island church of Santa Maria dell'Isola"),
     ("🇮🇹 · Scilla, castello sul mare", "Scilla, Calabria, Ruffo Castle on rocky promontory, fishermen's quarter Chianalea, Strait of Messina, Etna visible across the water on clear days"),
-    ("🇮🇹 · Pentedattilo, borgo fantasma", "Pentedattilo, Calabria, abandoned ghost village clinging to claw-shaped volcanic rock formation, crumbling medieval ruins, dramatic Aspromonte mountains"),
     ("🇮🇹 · Positano, bouganville e terrazze", "Positano, Amalfi Coast, stacked pastel houses cascading down cliffs to pebble beach, bougainvillea-draped terraces, turquoise bay, colorful fishing boats"),
     ("🇮🇹 · Ravello, Villa Cimbrone sul mare", "Villa Cimbrone, Ravello, Campania, Terrace of Infinity overlooking the Tyrrhenian sea, marble busts along balustrade, rose gardens, infinite horizon"),
     ("🇮🇹 · Capri, Faraglioni al tramonto", "Faraglioni rocks, Capri, Campania, three limestone sea stacks rising from electric blue water, golden sunset light, Marina Piccola below, yachts in foreground"),
     ("🇮🇹 · Paestum, templi greci nella luce", "Paestum, Campania, three exceptionally preserved Doric Greek temples, Temple of Neptune, amber evening light raking across ancient limestone columns"),
-    ("🇮🇹 · Procida, Marina Corricella colorata", "Marina Corricella, Procida, Campania, densely stacked fishermen's houses in ochre yellow pink and terracotta, boats in small harbour, no cars, timeless atmosphere"),
     ("🇮🇹 · Dolomiti, Tre Cime di Lavaredo", "Tre Cime di Lavaredo, Dolomites, three iconic rocky pinnacles rising above alpine meadow, pink alpenglow at dawn, reflection in small mountain lake"),
     ("🇮🇹 · Dolomiti, Lago di Braies al mattino", "Lago di Braies, Dolomites, emerald green glacial lake, traditional red wooden rowing boat on mirror-calm water, pine forest, Seekofel peak reflected"),
-    ("🇮🇹 · Dolomiti, Alpe di Siusi all'alba", "Alpe di Siusi, Dolomites, largest high-altitude alpine meadow in Europe, wildflowers, Sassolungo and Sassopiatto peaks glowing pink at sunrise"),
     ("🇮🇹 · Trieste, Castello di Miramare", "Castello di Miramare, Trieste, Friuli, white 19th century castle on rocky promontory above Adriatic sea, terraced gardens, turquoise water below"),
     ("🇮🇹 · Venezia, Piazza San Marco all'alba", "Piazza San Marco at dawn, Venice, Veneto, golden light on Byzantine basilica facade, empty square reflected in acqua alta, pigeons, campanile tower"),
     ("🇮🇹 · Venezia, Burano, case colorate", "Burano island, Venice lagoon, intensely coloured fishermen's houses in red yellow blue green, narrow canals, small bridges, lace curtains in windows"),
     ("🇮🇹 · Venezia, Canal Grande all'ora dorata", "Grand Canal, Venice, golden hour light on Renaissance and Gothic palaces, gondola in foreground, Rialto Bridge in background, warm amber reflections"),
-    ("🇮🇹 · Venezia, San Giorgio Maggiore", "Basilica of San Giorgio Maggiore, Venice, Palladian church on its own island, viewed from Riva degli Schiavoni, campanile reflected in lagoon at dusk"),
     ("🇮🇹 · Verona, Arena romana", "Roman Arena, Verona, Veneto, remarkably preserved 1st century amphitheatre, pink marble exterior, surrounding piazza with outdoor cafes, evening lights"),
-    ("🇮🇹 · Lago di Garda, Sirmione sul lago", "Sirmione, Lake Garda, Veneto, medieval Scaligero castle on narrow peninsula, turquoise glacial lake water, cypress trees, Lombardy Alps in background"),
     ("🇮🇹 · Roma, Colosseo al tramonto", "Colosseum exterior, Rome, Lazio, largest ancient amphitheatre ever built, warm amber travertine stone glowing at sunset, Via Sacra in foreground"),
     ("🇮🇹 · Roma, Foro Romano tra le colonne", "Roman Forum, Rome, Palatine Hill, ancient column ruins with Capitol Hill backdrop, umbrella pines, golden light raking across ancient stones"),
     ("🇮🇹 · Roma, Castel Sant'Angelo sul Tevere", "Castel Sant'Angelo, Rome, cylindrical mausoleum fortress on Tiber riverbank, Ponte Sant'Angelo with angel statues, soft blue hour light"),
@@ -156,16 +155,13 @@ LOCATION_POOL = [
     ("🇮🇹 · Civita di Bagnoregio, isola nel cielo", "Civita di Bagnoregio, Lazio, medieval hill town on eroding volcanic tufa outcrop, accessible only by footbridge, floating above deep canyon, mist below"),
     ("🇮🇹 · Tivoli, Villa d'Este e le fontane", "Villa d'Este, Tivoli, Lazio, UNESCO Renaissance garden with hundreds of fountains, Avenue of Hundred Fountains, moss-covered nymphaea, water everywhere"),
     ("🇮🇹 · Assisi, Basilica nella nebbia", "Basilica of San Francesco, Assisi, Umbria, pink and white stone church complex on hill, morning fog filling valley below, Umbrian countryside panorama"),
-    ("🇮🇹 · Orvieto, Duomo sulla rupe", "Orvieto Cathedral, Umbria, Gothic Duomo on volcanic tufa cliff, golden mosaic facade glittering in sunlight, dramatic sheer rock face below city"),
     ("🇮🇹 · Firenze, Ponte Vecchio sull'Arno", "Ponte Vecchio, Florence, Tuscany, medieval bridge lined with goldsmiths' shops over Arno river, warm sunrise light, Vasari Corridor above, reflections"),
     ("🇮🇹 · Firenze, Piazzale Michelangelo", "Piazzale Michelangelo, Florence, Tuscany, panoramic terrace overlooking entire city, Duomo dome, Palazzo Vecchio tower, Arno river, Tuscan hills beyond"),
     ("🇮🇹 · Toscana, Val d'Orcia con cipressi", "Val d'Orcia, Tuscany, UNESCO rolling hills with iconic cypress tree lines, winding white gravel road, morning fog in valley, medieval farmhouse silhouette"),
     ("🇮🇹 · Siena, Piazza del Campo", "Piazza del Campo, Siena, Tuscany, medieval shell-shaped piazza, terracotta brickwork, Torre del Mangia tower, surrounding Gothic palaces, warm evening light"),
     ("🇮🇹 · San Gimignano, torri medievali", "San Gimignano, Tuscany, medieval town with 14 surviving tower houses, Sangimignano skyline visible from vineyards, Vernaccia wine country surrounding"),
-    ("🇮🇹 · Volterra, rupe tufacea e vento", "Volterra, Tuscany, windswept hilltop Etruscan-medieval city, dramatic eroding tufa cliffs Le Balze on edge of town, wide Tuscan plain panorama"),
     ("🇮🇹 · Cinque Terre, Vernazza", "Vernazza, Cinque Terre, Liguria, colourful harbour village on rocky clifftop, turquoise inlet, pastel tower houses, terraced vineyards above, fishing boats"),
     ("🇮🇹 · Portofino, faro e yacht", "Portofino, Liguria, exclusive fishing village around horseshoe bay, luxury yachts, pastel houses reflected in harbour water, hilltop lighthouse above"),
-    ("🇮🇹 · Langhe, vigneti nella nebbia", "Langhe hills, Piedmont, sea of morning fog filling valleys between Barolo and Barbaresco wine hills, lone farmhouse on ridge, golden autumn vineyards"),
     ("🇮🇹 · Lago di Como, Villa Balbianello", "Villa del Balbianello, Lake Como, Lombardia, baroque villa on wooded promontory, stone loggia with columns, manicured gardens, misty alps reflected in lake"),
     ("🇮🇹 · Lago Maggiore, Isola Bella", "Isola Bella, Lake Maggiore, Lombardia, baroque palace and terraced gardens on island, ten-tiered garden with statues and exotic plants, Alps backdrop"),
     ("🇮🇹 · Milano, Galleria Vittorio Emanuele", "Galleria Vittorio Emanuele II, Milan, Lombardia, Europe's oldest shopping arcade, iron and glass octagonal dome, mosaic floor, warm golden interior light"),
@@ -174,18 +170,14 @@ LOCATION_POOL = [
     ("🇮🇹 · Polignano a Mare, scogliera adriatica", "Polignano a Mare, Puglia, medieval town perched on white limestone cliffs above clear Adriatic sea, dramatic sea caves below, pebble cove access"),
     ("🇮🇹 · Ostuni, città bianca nella luce", "Ostuni, Puglia, La Città Bianca, labyrinth of whitewashed houses cascading down hillside, cathedral at summit, olive groves in surrounding Murge plain"),
     ("🇮🇹 · Sardegna, Costa Smeralda", "Costa Smeralda, Sardinia, impossibly clear turquoise water over white quartz sand, pink granite rocks, Mediterranean scrub, exclusive northern Sardinian coast"),
-    ("🇮🇹 · Sardegna, Cala Goloritzé", "Cala Goloritzé, Sardinia, UNESCO natural monument, limestone arch and pinnacle above transparent emerald cove accessible only by boat or trek, wild coast"),
     ("🇮🇹 · Sicilia, Valle dei Templi", "Valley of the Temples, Agrigento, Sicily, exceptionally preserved Doric Greek temples on ridge, Temple of Concordia at sunset, almond blossom in spring"),
     ("🇮🇹 · Taormina, Teatro Greco con Etna", "Greek Theatre of Taormina, Sicily, ancient semicircular theatre with Etna volcano behind, snow-capped crater, Ionian sea below, perfect composition"),
     ("🇮🇹 · Scala dei Turchi, scogliera bianca", "Scala dei Turchi, Sicily, brilliant white marl rock staircase formation above blue Mediterranean sea, layered natural limestone terraces, sea erosion"),
     ("🇮🇹 · Cefalù, Duomo normanno e mare", "Cefalù, Sicily, Norman cathedral with twin towers backed by steep La Rocca cliff, old town terracotta rooftops, turquoise Tyrrhenian bay below"),
     ("🇮🇹 · Siracusa, Ortigia al tramonto", "Ortigia island, Syracuse, Sicily, baroque piazza with Greek temple columns embedded in cathedral facade, honey-coloured limestone, Ionian sea glittering"),
-    ("🇮🇹 · Emilia-Romagna, Ravenna mosaici", "Ravenna, Emilia-Romagna, UNESCO Byzantine mosaics in Mausoleo di Galla Placidia, deep blue and gold starfield ceiling, glittering tesserae, sacred interior"),
-    ("🇮🇹 · Piemonte, Sacra di San Michele", "Sacra di San Michele, Piedmont, Romanesque-Gothic abbey on rocky peak above Susa valley, dramatic cliff-edge structure, alpine panorama, staircase of the dead"),
     ("🇮🇹 · Puglia, Lecce barocca", "Lecce, Puglia, baroque city of ornate golden limestone facades, Piazza del Duomo, intricate carved cherubs and columns, honey-warm southern light"),
     ("🇮🇹 · Dolomiti, Cortina d'Ampezzo innevata", "Cortina d'Ampezzo, Dolomites, snow-covered luxury alpine village, Tofane and Cristallo massifs rising dramatically, powder snow, winter sun on peaks"),
     ("🇮🇹 · Campania, Caserta, Reggia e fontane", "Reggia di Caserta, Campania, vast Bourbon royal palace, kilometre-long garden axis, grand waterfall cascade, fountains with mythological statues, Versailles of Italy"),
-    ("🇮🇹 · Calabria, Capo Vaticano, Costa degli Dei", "Capo Vaticano, Calabria, Costa degli Dei, turquoise sea over white pebble coves, Aeolian Islands visible on the horizon, rugged cliffs, wild coastline"),
     ("🇮🇹 · Pompei, Via dell'Abbondanza", "Via dell'Abbondanza, Pompeii, Campania, main street of ancient Roman city preserved under Vesuvius ash, stepping stones, painted shop signs, Mount Vesuvius looming above"),
 
     # ══ 🇵🇹 PORTOGALLO ═════════════════════════════════════
@@ -193,42 +185,16 @@ LOCATION_POOL = [
     ("🇵🇹 · Lisbona, Alfama e Portas do Sol", "Portas do Sol viewpoint, Alfama, Lisbon, terracotta rooftops cascading to Tagus river, blue azulejo tiles, bougainvillea, São Vicente church dome"),
     ("🇵🇹 · Lisbona, Jerónimos, archi manueline", "Jerónimos Monastery, Lisbon, Belém, UNESCO masterpiece of Manueline architecture, ornate south portal with sea motifs, vast cloister with twisted columns"),
     ("🇵🇹 · Lisbona, tram 28 e azulejos", "Tram 28, Lisbon, iconic yellow tram navigating steep narrow Alfama streets, blue azulejo tile facades on either side, typical summer morning"),
-    ("🇵🇹 · Lisbona, Miradouro da Graça", "Miradouro da Graça, Lisbon, hilltop terrace at dusk, panoramic city view, Castle of São Jorge silhouette, Tagus river shimmering, warm violet sky"),
-    ("🇵🇹 · Lisbona, LX Factory industriale", "LX Factory, Lisbon, repurposed 19th century industrial complex under Ponte 25 de Abril, exposed brick, street art murals, creative market weekend"),
     ("🇵🇹 · Porto, Ponte Dom Luís all'ora dorata", "Ponte Dom Luís I, Porto, double-deck iron bridge over Douro river, Vila Nova de Gaia wine cellars below, golden hour light, Ribeira district colourful facades"),
     ("🇵🇹 · Porto, Livraria Lello, scala Art Nouveau", "Livraria Lello, Porto, neo-Gothic bookshop interior, sweeping red Art Nouveau staircase, stained glass ceiling, dark wood shelves floor to ceiling, warm amber light"),
-    ("🇵🇹 · Porto, Ribeira e azulejos", "Ribeira waterfront, Porto, UNESCO medieval quarter, colourful narrow facades with azulejo tiles, barcos rabelos wine boats on Douro, Cathedral hill above"),
     ("🇵🇹 · Porto, Stazione São Bento", "São Bento railway station, Porto, vast atrium covered floor to ceiling in 20,000 hand-painted blue azulejo tiles depicting Portuguese history, daily commuters below"),
     ("🇵🇹 · Sintra, Palazzo della Pena", "Palácio da Pena, Sintra, UNESCO Romantic palace on cloud-wreathed peak, eclectic towers in vivid yellow and red, Moorish battlements, forest mist"),
     ("🇵🇹 · Sintra, Quinta da Regaleira", "Quinta da Regaleira, Sintra, neo-Manueline palace, initiatic well with spiral staircase descending into earth, mystical garden, Templar symbolism, moss stones"),
-    ("🇵🇹 · Sintra, Castello Moresco tra gli alberi", "Moorish Castle, Sintra, 8th century Arab fortification towers emerging from dense Atlantic forest canopy, granite walls, panoramic Serra de Sintra view"),
-    ("🇵🇹 · Sintra, Monserrate, giardini romantici", "Palace of Monserrate, Sintra, neo-Gothic Moorish romantic palace, lush tropical gardens with 3,000 plant species, ornate facade with trefoil arches"),
-    ("🇵🇹 · Óbidos, borgo medievale e merlate", "Óbidos, Portugal, perfectly preserved medieval walled town, whitewashed houses with yellow and blue borders, bougainvillea-draped battlements, castle"),
     ("🇵🇹 · Algarve, archi di Ponta da Piedade", "Ponta da Piedade, Lagos, Algarve, extraordinary golden limestone sea arch formations, emerald grottos, kayaks in turquoise water, vertical cliff walls"),
-    ("🇵🇹 · Algarve, Praia da Marinha", "Praia da Marinha, Algarve, dramatic ochre rock formations framing secluded cove, crystal clear turquoise water, accessible via clifftop trail, no crowds"),
-    ("🇵🇹 · Sagres, Fortezza atlantica", "Fortaleza de Sagres, Sagres, Algarve, promontory fortress at edge of the world, sheer Atlantic cliffs, wind-blasted, Cabo de São Vicente lighthouse visible"),
-    ("🇵🇹 · Comporta, dune e oceano selvaggio", "Comporta, Alentejo coast, Portugal, wild Atlantic beach backed by rice paddies and cork oak forest, empty white sand dunes, bohemian beach village"),
-    ("🇵🇹 · Tavira, ponte romano e saline", "Tavira, Eastern Algarve, Roman bridge over Gilão river, salt pans with flamingos, whitewashed Moorish town, Tavira Island barrier beach beyond"),
     ("🇵🇹 · Douro, vigneti a terrazze", "Douro Valley, Portugal, UNESCO terraced vineyards cascading to river, schist stone terraces, quintas wine estates, autumn harvest colours, river cruise boats"),
-    ("🇵🇹 · Évora, cappella delle Ossa", "Chapel of Bones, Évora, Alentejo, interior walls and columns lined with 5,000 human skulls and bones, ossuary built by Franciscan monks, candlelit"),
-    ("🇵🇹 · Évora, tempio romano nella piazza", "Roman Temple of Évora, Alentejo, remarkably preserved 1st century Corinthian columns, UNESCO historic centre, medieval buildings surrounding, evening light"),
-    ("🇵🇹 · Tomar, Convento dei Templari", "Convento de Cristo, Tomar, Portugal, Knights Templar 12th century fortress, Manueline chapter window with marine motifs, round Templar church interior"),
-    ("🇵🇹 · Viana do Castelo, Basilica di Santa Luzia", "Basilica of Santa Luzia, Viana do Castelo, Neo-Byzantine hilltop church, twin towers, panoramic Lima river estuary view, mosaic facade, northern Portugal"),
     ("🇵🇹 · Madeira, Cabo Girão, scogliera vertiginosa", "Cabo Girão, Madeira, one of Europe's highest sea cliffs at 580m, glass-floor skywalk over sheer drop to Atlantic, terraced vineyards on cliff face"),
-    ("🇵🇹 · Madeira, Pico do Arieiro tra le nuvole", "Pico do Arieiro, Madeira, third highest peak at 1818m, volcanic pinnacles above cloud inversion layer, infinite sea of white clouds below, sharp ridges"),
-    ("🇵🇹 · Madeira, Levada dos boschi", "Levada do Caldeirão Verde, Madeira, ancient irrigation channel trail through primeval laurisilva UNESCO forest, ferns, mossy rocks, waterfalls, cool mist"),
-    ("🇵🇹 · Madeira, Funchal mercato dei fiori", "Mercado dos Lavradores, Funchal, Madeira, covered market, exotic tropical fruit and flower stalls, fishwives in traditional embroidered costume, azulejo walls"),
-    ("🇵🇹 · Madeira, Ponta de São Lourenço", "Ponta de São Lourenço, Madeira, dramatic volcanic eastern peninsula, red and ochre layered cliffs, Atlantic crashing on both sides, narrow rocky ridge trail"),
     ("🇵🇹 · Azzorre, Sete Cidades, laghi gemelli", "Sete Cidades, São Miguel, Azores, twin volcanic crater lakes in blue and green, lush green caldeira walls, small village with white church, misty panorama"),
-    ("🇵🇹 · Azzorre, Caldeira do Faial", "Caldeira do Faial, Azores, vast volcanic crater 2km wide and 400m deep, primeval hydrangea-lined rim path, cloud forest, volcanic silence"),
-    ("🇵🇹 · Azzorre, Furnas, vapori termali", "Furnas Valley, São Miguel, Azores, steaming volcanic fumaroles and hot springs, terra nostra botanical gardens, cozido das Furnas cooked underground"),
-    ("🇵🇹 · Azzorre, Flores, cascata Poço Bacalhau", "Poço do Bacalhau, Flores, Azores, dramatic 100m waterfall plunging into volcanic pool surrounded by emerald green vegetation, most beautiful in the archipelago"),
-    ("🇵🇹 · Azzorre, Lagoa do Fogo in vetta", "Lagoa do Fogo, São Miguel, Azores, fire lake crater at altitude, pristine turquoise volcanic lake, white sand beach, no development, Atlantic backdrop"),
-    ("🇵🇹 · Azzorre, Porto Pim, baia a mezzaluna", "Porto Pim bay, Faial, Azores, sheltered crescent bay backed by Monte da Guia volcanic headland, calm turquoise water, whale watching history, 18th century fortification"),
-    ("🇵🇹 · Arrábida, caletta smeraldo", "Arrábida Natural Park, Setúbal, secluded emerald-green cove, Praia de Galapinhos, white limestone cliffs, Atlantic-Mediterranean vegetation, exceptional water clarity"),
     ("🇵🇹 · Porto, Torre dos Clérigos al tramonto", "Torre dos Clérigos, Porto, Baroque granite bell tower rising 75m above city, panoramic view over terracotta rooftops to Douro river and ocean"),
-    ("🇵🇹 · Valle del Douro, nebbia mattutina", "Douro Valley dawn, Portugal, river emerging from morning fog between vine-covered schist hillsides, quinta farmhouses, perfect mirrored water reflection"),
-    ("🇵🇹 · Castelo de Almourol, isola nel Tago", "Castelo de Almourol, Ribatejo, medieval Knights Templar castle on small rocky island in Tagus river, romantic isolation, tower and battlements, water surrounding"),
 
     # ══ 🇫🇷 FRANCIA ════════════════════════════════════════
     ("🇫🇷 · Parigi, Torre Eiffel al crepuscolo", "Eiffel Tower at dusk, Paris, France, iron lattice tower illuminated against deep blue twilight sky, Champ de Mars below, Seine river reflecting lights, city sparkle"),
@@ -238,9 +204,7 @@ LOCATION_POOL = [
     ("🇫🇷 · Mont Saint-Michel, isola di marea", "Mont Saint-Michel, Normandy, France, medieval abbey island rising from tidal flats, causeway road, low tide sand stretching in all directions, dramatic sky"),
     ("🇫🇷 · Provenza, Gordes borgo in pietra", "Gordes, Provence, France, perched hilltop village of pale stone houses, Luberon valley panorama, lavender fields below in summer, Renaissance castle"),
     ("🇫🇷 · Provenza, lavanda in fiore", "Lavender fields of Valensole, Provence, France, endless purple rows converging to horizon, lonely stone farmhouse, golden wheat beyond, summer heat shimmer"),
-    ("🇫🇷 · Costa Azzurra, Cap Ferrat", "Cap Ferrat, French Riviera, exclusive cape with Belle Époque villas hidden in pines, azure Mediterranean sea below cliffs, yacht-dotted bay, millionaire's paradise"),
     ("🇫🇷 · Alsazia, Colmar, case a graticcio", "Colmar, Alsace, France, Petite Venise canal quarter, half-timbered medieval houses in red green yellow, flower boxes at windows, canal reflection, fairy-tale atmosphere"),
-    ("🇫🇷 · Parigi, Palais Royal, giardini colonnati", "Palais Royal gardens, Paris, colonnaded arcades, Buren striped columns installation in courtyard, formal French garden, hidden from boulevards, Parisian calm"),
 
     # ══ 🇬🇧 UK / IRLANDA ═══════════════════════════════════
     ("🇬🇧 · Londra, Tower Bridge all'alba", "Tower Bridge at dawn, London, England, Victorian Gothic drawbridge over Thames, pink and gold sky reflection, City of London skyline beyond, river mist"),
@@ -250,14 +214,12 @@ LOCATION_POOL = [
     ("🇬🇧 · Scozia, Eilean Donan Castle", "Eilean Donan Castle, Scottish Highlands, iconic 13th century castle on small island at confluence of three lochs, stone bridge, mountain reflections, misty dawn"),
     ("🇬🇧 · Scozia, Highlands, Glen Coe", "Glen Coe, Scottish Highlands, dramatic glacier-carved valley, steep ridges of Three Sisters mountains, brooding dark clouds, purple heather, rushing stream"),
     ("🇬🇧 · Inghilterra, Stonehenge nella nebbia", "Stonehenge, Wiltshire, England, prehistoric megalith stone circle in early morning mist, Neolithic monument, Salisbury Plain, atmospheric low light, mystery"),
-    ("🇬🇧 · Cotswolds, borgo in pietra dorata", "Bourton-on-the-Water, Cotswolds, England, honey-stone village, low bridges over River Windrush, weeping willows, thatched cottages, English countryside idyll"),
     ("🇮🇪 · Irlanda, Cliffs of Moher", "Cliffs of Moher, County Clare, Ireland, sheer 214m Atlantic cliffs stretching 14km along wild west coast, crashing waves below, green fields to cliff edge, seabirds"),
     ("🇮🇪 · Irlanda, Skellig Michael", "Skellig Michael, County Kerry, Ireland, UNESCO early medieval beehive monk cells on remote Atlantic rock pinnacle, 600 stone steps, puffin colony, isolation"),
 
     # ══ 🇩🇪 GERMANIA / AUSTRIA ═════════════════════════════
     ("🇩🇪 · Baviera, Neuschwanstein nella foresta", "Neuschwanstein Castle, Bavaria, Germany, fairy-tale 19th century royal castle perched on forested Alpine cliff, Hohenschwangau valley below, misty mountain backdrop"),
     ("🇩🇪 · Berlino, porta di Brandeburgo", "Brandenburg Gate at dusk, Berlin, Germany, neoclassical sandstone triumphal arch, Quadriga sculpture above, Pariser Platz, blue hour sky, dramatic perspective"),
-    ("🇩🇪 · Rothenburg ob der Tauber", "Rothenburg ob der Tauber, Bavaria, Germany, perfectly preserved medieval walled town, half-timbered houses, Christmas market, Plönlein timber-framed corner house"),
     ("🇦🇹 · Vienna, Palazzo Schönbrunn", "Schönbrunn Palace, Vienna, Austria, UNESCO Baroque imperial residence, ochre yellow facade, formal French garden, Gloriette triumphal arch on hill above, panorama"),
 
     # ══ 🇪🇸 SPAGNA ═════════════════════════════════════════
@@ -265,7 +227,6 @@ LOCATION_POOL = [
     ("🇪🇸 · Barcellona, Sagrada Família", "Sagrada Família interior, Barcelona, Gaudí's forest of stone columns branching to stained glass canopy, morning light flooding coloured glass, transcendent architectural space"),
     ("🇪🇸 · Siviglia, Plaza de España al tramonto", "Plaza de España, Seville, Andalusia, semicircular Renaissance-Moorish palace complex, canal with gondola-style boats, ornate azulejo tile alcoves for each Spanish province"),
     ("🇪🇸 · Toledo, vista panoramica sul Tago", "Toledo, Castilla-La Mancha, Spain, UNESCO imperial city on rocky promontory above Tagus river bend, cathedral spire, mosque minaret, synagogue, three cultures panorama"),
-    ("🇪🇸 · Ronda, il Ponte Nuovo sul burrone", "Ronda, Andalusia, Spain, Puente Nuevo bridge spanning 120m-deep El Tajo gorge, 18th century neoclassical arch, white village houses on cliff edge, dramatic vertigo"),
 
     # ══ 🌍 EST EUROPA ══════════════════════════════════════
     ("🇨🇿 · Praga, orologio astronomico", "Astronomical Clock, Prague, Czech Republic, Gothic Orloj mechanism on Old Town Hall tower, medieval zodiac dials, hourly procession of apostles, cobbled Staroměstské Square"),
@@ -279,8 +240,6 @@ LOCATION_POOL = [
     ("🇦🇹 · Hallstatt, specchio sul lago", "Hallstatt, Salzkammergut, Austria, UNESCO alpine village of pastel houses on narrow lakeside ledge, mirror-calm Hallstätter See reflection, salt mine above"),
 
     # ══ 🌍 EST EUROPA ══════════════════════════════════════
-    ("🇸🇰 · Bratislava, castello sopra il Danubio", "Bratislava Castle, Slovakia, white four-towered fortress on hill above old town, Danube river below, Austria and Hungary visible beyond, inverted table silhouette"),
-    ("🇸🇮 · Ljubljana, castello nella nebbia", "Ljubljana Castle on forested hill, Slovenia, medieval fortress above Baroque old town, dragon bridge below, Ljubljanica river, compact and charming capital"),
     ("🇧🇦 · Mostar, Stari Most sul Neretva", "Stari Most bridge, Mostar, Bosnia-Herzegovina, UNESCO 16th century Ottoman stone arch bridge over Neretva river, divers jumping tradition, mosque minarets, cobbled bazaar"),
     ("🇬🇷 · Grecia, Santorini Oia, caldera", "Santorini caldera, Oia, Greece, iconic white-cubic Cycladic architecture cascading down volcanic cliff, blue-domed churches, infinity pool edge, Aegean sunset panorama"),
 
@@ -288,7 +247,6 @@ LOCATION_POOL = [
     ("🇺🇸 · New York, skyline da Central Park", "New York City skyline from Central Park, Manhattan skyscrapers above autumn tree canopy, Central Park Lake reflection, Empire State and Chrysler buildings, magic hour"),
     ("🇺🇸 · New York, Manhattan skyline notturno", "Manhattan skyline at night from Brooklyn Bridge Park, East River reflection, lights of Wall Street and One World Trade Center, suspension bridge cables in foreground"),
     ("🇺🇸 · New York, Brooklyn Bridge all'alba", "Brooklyn Bridge at sunrise, New York, stone Gothic towers and steel cables, lower Manhattan skyline golden, walking path above traffic lanes, river mist below"),
-    ("🇺🇸 · Chicago, Loop Architecture", "Chicago Loop, Illinois, canyons of skyscraper architecture, Art Deco and modernist towers, Chicago River reflections, Marina City corncob towers, cloud gate surroundings"),
     ("🇺🇸 · Arizona, Antelope Canyon", "Upper Antelope Canyon, Arizona, Navajo land, slot canyon flowing sandstone walls sculpted by water, narrow light beams penetrating from above, orange and red swirling rock"),
     ("🇺🇸 · Arizona, Grand Canyon al tramonto", "Grand Canyon South Rim at sunset, Arizona, layered geological strata in crimson orange and purple, Colorado River silver thread below, mile-deep canyon, infinite scale"),
     ("🇺🇸 · Arizona, Monument Valley alba", "Monument Valley, Arizona-Utah, iconic West and East Mitten Buttes rising from desert floor at dawn, pink sky, long shadows, Navajo Nation sacred landscape"),
@@ -301,9 +259,7 @@ LOCATION_POOL = [
     ("🇺🇸 · Yellowstone, Grand Prismatic", "Grand Prismatic Spring, Yellowstone, Wyoming, largest hot spring in USA, vivid rainbow rings of thermophilic bacteria, deep sapphire blue centre, steam rising, aerial view"),
     ("🇺🇸 · Niagara Falls, arcobaleno", "Niagara Falls, New York-Ontario border, Horseshoe Falls thundering wall of water, permanent rainbow in mist, Maid of the Mist boat below, sheer volume of water"),
     ("🇨🇦 · Banff, lago Louise turchese", "Lake Louise, Banff National Park, Alberta, Canada, glacial turquoise lake, Victoria Glacier at far end, Château Lake Louise hotel, perfect mountain reflection"),
-    ("🇨🇦 · Vancouver, montagne e città", "Vancouver, British Columbia, Canada, downtown glass towers with snow-capped North Shore mountains directly behind, Stanley Park, Burrard Inlet, world's most scenic city"),
     ("🇲🇽 · Messico, Chichen Itza, El Castillo", "El Castillo pyramid, Chichen Itza, Yucatán, Mexico, UNESCO Maya pyramid, serpent shadow equinox phenomenon, jungle clearing, sacrificial cenote nearby, pre-Columbian grandeur"),
-    ("🇲🇽 · Messico, Guanajuato, callejón del Beso", "Callejón del Beso, Guanajuato, Mexico, narrowest alley in colonial silver city, brightly coloured balconies nearly touching above, cobblestones, romantic legend"),
     ("🇺🇸 · San Francisco, Golden Gate nella nebbia", "Golden Gate Bridge, San Francisco, California, iconic international orange suspension bridge emerging from rolling Pacific fog bank, Marin Headlands green hills beyond"),
 
     # ══ 🌎 AMERICA DEL SUD ═════════════════════════════════
@@ -312,11 +268,9 @@ LOCATION_POOL = [
     ("🇧🇷 · Brasile, Rio, Copacabana dall'alto", "Copacabana beach, Rio de Janeiro, Brazil, iconic crescent of white sand backed by mosaic promenade and apartment blocks, Sugarloaf mountain visible, Atlantic surf"),
     ("🇦🇷 · Argentina, Cascate di Iguazú", "Iguazú Falls, Argentina-Brazil border, system of 275 waterfalls, Devil's Throat horseshoe cataract, subtropical rainforest mist, rainbow above rushing water, toucans"),
     ("🇨🇱 · Cile, Isola di Pasqua, moai", "Easter Island, Chile, Ahu Tongariki, 15 giant moai statues on coastal ahu platform, sunrise with star reflections in tidal pool, volcanic Rano Raraku crater behind"),
-    ("🇧🇷 · Brasile, Baia do Sancho, Fernando de Noronha", "Baía do Sancho, Fernando de Noronha, Brazil, consistently rated world's most beautiful beach, enclosed cove with vertical green-red cliffs, electric blue water, spinner dolphins"),
     ("🇨🇴 · Colombia, Cartagena, città vecchia", "Cartagena de Indias, Colombia, UNESCO colonial walled city, bougainvillea-draped balconies in vivid colours, cobblestone streets, Caribbean heat, La Popa hill above"),
     ("🇧🇴 · Bolivia, Salar de Uyuni, cielo riflesso", "Salar de Uyuni, Bolivia, world's largest salt flat, infinite mirror of sky when flooded with thin water layer, cactus islands, perfect cloud reflections, altitude"),
     ("🇪🇨 · Ecuador, Galápagos, Pinnacle Rock", "Pinnacle Rock, Bartolomé Island, Galápagos, Ecuador, volcanic tuff tower above turquoise bay, marine iguanas, Galápagos penguins, sunrise over lava fields"),
-    ("🇺🇾 · Uruguay, Colonia del Sacramento", "Colonia del Sacramento, Uruguay, UNESCO colonial Portuguese quarter, cobblestone Calle de los Suspiros, lighthouse on rocky point, Río de la Plata estuary, Buenos Aires opposite"),
 
     # ══ 🌍 AFRICA ══════════════════════════════════════════
     ("🇲🇦 · Marocco, Chefchaouen, medina blu", "Chefchaouen, Morocco, Rif mountains blue city, labyrinthine medina with buildings painted in a hundred shades of blue, flower pots, cat alleys, cool mountain air"),
@@ -328,7 +282,6 @@ LOCATION_POOL = [
     ("🇰🇪 · Kenya, Masai Mara, migrazione", "Masai Mara, Kenya, great wildebeest migration, endless savanna plain, acacia tree silhouettes, vast herds at golden hour, Mara River crossing, Africa's greatest show"),
     ("🇹🇿 · Tanzania, Kilimanjaro, cima con ghiacciai", "Mount Kilimanjaro summit zone, Tanzania, Africa's highest peak, Uhuru Peak at 5895m, receding glaciers, volcanic crater, cloud layer far below, space-like altitude"),
     ("🇸🇨 · Seychelles, Anse Source d'Argent", "Anse Source d'Argent, La Digue, Seychelles, iconic giant pink granite boulders, shallow turquoise lagoon, white sand, coconut palms, most photographed beach in world"),
-    ("🇲🇿 · Mozambico, Ibo Island, fort portoghese", "Ibo Island, Quirimbas Archipelago, Mozambique, crumbling Portuguese colonial fort, coral rag stone buildings, baobab trees, dhow sailing boat in coral sea, timeless"),
 
     # ══ 🌏 ASIA ════════════════════════════════════════════
     ("🇯🇵 · Giappone, Kyoto, Fushimi Inari torii", "Fushimi Inari Taisha, Kyoto, Japan, thousands of vermilion torii gates winding up wooded Mount Inari, predawn visit with no crowds, fox shrine, sacred cedar forest"),
@@ -336,7 +289,6 @@ LOCATION_POOL = [
     ("🇯🇵 · Giappone, Nara, cervi e tempio", "Tōdai-ji temple and deer park, Nara, Japan, wild sika deer roaming freely among visitors, Great Buddha Hall housing largest bronze Buddha, maple autumn colours"),
     ("🇮🇳 · India, Taj Mahal all'alba", "Taj Mahal at sunrise, Agra, India, white marble mausoleum with four minarets reflected in long water channel, perfectly symmetrical Mughal garden, peachy pink sky"),
     ("🇨🇳 · Cina, Grande Muraglia, Jinshanling", "Jinshanling section, Great Wall of China, Ming dynasty stone fortification snaking over mountain ridges, watchtowers at peaks, autumn colours, Beijing region"),
-    ("🇹🇭 · Thailandia, Chiang Mai, tempio Doi Suthep", "Doi Suthep temple, Chiang Mai, Thailand, 14th century golden chedi above teak forest, 300 steps with naga serpent balustrade, panoramic city view at sunset"),
     ("🇰🇭 · Cambogia, Angkor Wat all'alba", "Angkor Wat, Cambodia, 12th century Khmer temple reflected in northern reflecting pool at sunrise, lotus flowers, monks' orange robes, jungle encroaching on towers"),
     ("🇻🇳 · Vietnam, Baia di Halong", "Ha Long Bay, Vietnam, UNESCO 2000 limestone karst islands rising from emerald green sea, traditional junk boat sailing through, morning mist, fishing villages on water"),
     ("🇮🇩 · Indonesia, Bali, Terrazze di Tegalalang", "Tegalalang rice terraces, Ubud, Bali, Indonesia, UNESCO subak irrigation system, vivid green tiered paddies, coconut palms, morning light from east, Balinese offering"),
@@ -348,10 +300,7 @@ LOCATION_POOL = [
     ("🇦🇺 · Australia, Whitsundays, Heart Reef", "Heart Reef, Whitsunday Islands, Queensland, Australia, natural coral reef in perfect heart shape seen from seaplane above, turquoise Coral Sea, Great Barrier Reef"),
     ("🇦🇺 · Australia, Great Ocean Road, Apostoli", "Twelve Apostles, Great Ocean Road, Victoria, Australia, limestone sea stacks rising from Southern Ocean surf, sandstone cliffs, helicopter perspective, sunset reds"),
     ("🇳🇿 · Nuova Zelanda, Milford Sound", "Milford Sound, Fiordland, New Zealand, Mitre Peak 1692m rising vertically from dark fjord water, waterfalls cascading down walls, cruise boat scale, rain forest mist"),
-    ("🇳🇿 · Nuova Zelanda, Tongariro, crateri vulcanici", "Tongariro Alpine Crossing, New Zealand, UNESCO active volcanic landscape, Emerald Lakes with vivid turquoise acid water, Red Crater steam vents, lunar otherworldly"),
-    ("🇫🇯 · Fiji, laguna di sabbia bianca", "Yasawa Islands, Fiji, remote coral-ringed island lagoon, powdery white sand, electric blue transparent water over coral, palm frond foreground, local bure hut"),
     ("🇵🇫 · Polinesia Francese, bungalow sull'acqua", "Bora Bora, French Polynesia, overwater bungalows on turquoise lagoon, Mount Otemanu volcanic peak, barrier reef, coral gardens below crystal floor, ultimate paradise"),
-    ("🇼🇸 · Samoa, costa vulcanica", "Savai'i volcanic coast, Samoa, black lava fields reaching Pacific Ocean, ancient lava tubes, coconut palms, traditional fale huts, starfish beach, remote South Pacific"),
 
     # ══ ALTRO ═════════════════════════════════════════════
 
@@ -360,7 +309,6 @@ LOCATION_POOL = [
     ("🔴 · Marte, accanto al rover Perseverance", "Mars surface, Jezero Crater, rusty red iron-oxide dust plain, NASA Perseverance rover beside subject, panoramic Martian horizon, pink-ochre dusty sky, low sun angle, distant mesa formations, tyre tracks in red soil, scientific equipment visible, photorealistic NASA Mars mission aesthetic, epic isolation"),
     ("🪐 · Giove, il Monolito di 2001 Odissea nello Spazio", "2001 A Space Odyssey aesthetic, floating in Jupiter orbit, massive perfectly black rectangular Monolith hovering in space, Jupiter's swirling Great Red Spot storm below, Stanley Kubrick ultra-precise composition, blue dawn light of star alignment, Ligeti Atmosphères atmosphere, primordial cosmic awe, photorealistic hard sci-fi"),
     ("💫 · Saturno, pattinare sugli anelli", "Saturn's rings close-up perspective, subject skating on flat ice-particle ring surface, Saturn's golden banded atmosphere filling half the sky above, other ring sheets visible in layers, distant sun, deep space beyond, ring particles ranging from dust to boulders visible around, impossible dreamlike scale, photorealistic space photography aesthetic"),
-    ("👽 · Pianeta alieno, con abitanti extraterrestri", "Alien planet surface, bioluminescent purple and teal vegetation, double moons in sky, crystalline rock formations, two or three friendly alien beings of original non-human design standing near subject, alien architecture in background, impossible colors, James Cameron Avatar-scale world-building, cinematic photorealistic alien landscape"),
     ("🕳️ · Astronave nel wormhole, come in Contact", "Inside spacecraft cockpit traversing wormhole, Contact film 1997 Zemeckis aesthetic, swirling iridescent tunnel of spacetime with concentric light rings stretching to infinity, stars smearing into streaks, pod chair visible, interior bathed in warm amber and cold blue light alternating, Jodie Foster wide-eyed wonder expression reference, photorealistic cinematic"),
     ("⚡ · DeLorean, ritorno al futuro", "Back to the Future DeLorean DMC-12 time machine, stainless steel gull-wing doors open, flux capacitor glowing inside, Mr. Fusion reactor on back, lightning storm at Twin Pines Mall parking lot, 88mph fire trails on asphalt, Robert Zemeckis 1985 cinematic aesthetic, neon rain, photorealistic film still"),
     ("🦇 · Batmobile, Gotham di notte", "Tim Burton Gotham City 1989 aesthetic, original Batmobile elongated jet-turbine car on rain-slicked gothic street, art deco gargoyle skyscrapers above, searchlight bat-signal in purple night sky, subject beside open cockpit, dramatic chiaroscuro street lighting, Danny Elfman atmosphere, photorealistic film noir"),
@@ -368,12 +316,9 @@ LOCATION_POOL = [
     ("🌌 · Endor, foresta degli Ewok", "Forest moon of Endor, Star Wars Return of the Jedi, ancient redwood-scale trees, Ewok village rope bridges and wooden platforms high in canopy, Ewoks in background, dappled forest light, Imperial AT-AT walker silhouette through trees, warm golden forest light, John Williams adventure score energy, photorealistic film still"),
     ("🏜️ · Tatooine, canyon di Beggar's Canyon", "Tatooine twin sunset, Star Wars, red rock canyon walls, Lars homestead dome visible on flat desert horizon, twin suns setting in amber sky, binary sunset Luke Skywalker composition reference, desert wind dust, remote alien frontier, John Williams Force theme visual atmosphere, photorealistic film still"),
     ("🖖 · Ponte dell'Enterprise, Star Trek TOS", "USS Enterprise bridge, Star Trek Original Series 1966 aesthetic, circular command centre, Kirk's captain chair, colourful blinking control panels, Spock at science station hooded viewer, uhura communications earpiece, primary colour crew uniforms, viewscreen with stars, Alexander Courage fanfare visual energy, photorealistic 1960s TV production design"),
-    ("🌀 · Pianeta Vulcano, Star Trek TOS", "Planet Vulcan surface, Star Trek Original Series aesthetic, red-orange desert landscape, twin moons, angular modernist Vulcan architecture in stone and metal, Mount Seleya in background, ceremonial grounds, logic and discipline atmosphere, ancient alien civilisation grandeur, photorealistic 1960s science fiction aesthetic updated to cinematic quality"),
-    ("👾 · Città di Organa, Star Trek TOS holodeck", "Star Trek Original Series alien planet city set, primary colored geometric architecture, M-class planet with orange sky, classic series transporter beam effect, communicator prop visible, Tricorder scanning gesture, James T. Kirk swaggering diplomacy energy, bold primary color palette, photorealistic 1960s science fiction aesthetic"),
     ("⏰ · Tesseract, Interstellar", "Interstellar tesseract interior, Christopher Nolan 2014, infinite bookshelf corridor bending into five dimensions, Cooper falling through timeframes, hands reaching through shelves, gravitational anomaly sand patterns, warm dust-light filtering through dimensional cracks, Hans Zimmer pipe organ score visual energy, IMAX cinematic quality, photorealistic"),
     ("🌊 · Pianeta d'acqua, Gargantua, Interstellar", "Miller's water planet, Interstellar, Gargantua black hole looming impossibly large on horizon warping light behind it, vast shallow ocean knee-deep, enormous tidal wave wall kilometres high on horizon, wrecked Ranger spacecraft partly submerged, alien blue-white light, Hans Zimmer Cornfield Chase visual atmosphere, photorealistic IMAX cinematic"),
     ("🛸 · X-Files, campo di grano con Mulder e Scully", "X-Files aesthetic, rural Oregon cornfield at night, two FBI agents in dark suits with flashlights — male with loosened tie, female with red hair — looking up at hovering flying saucer craft with blinding white light beam, government black SUVs in background, Mark Snow paranoid score atmosphere, photorealistic 1990s TV film noir"),
-    ("🌈 · Dimensione LSD onirica psichedelica", "Psychedelic surrealist dreamscape, Salvador Dali meets Yellow Submarine Beatles animation, melting clocks and impossible architecture, kaleidoscopic fractal sky in magenta violet gold, giant flowers as tall as buildings, checkered floor dissolving into clouds, M.C. Escher impossible staircases, Rick Griffin psychedelic poster palette, everything hyper-detailed and iridescent"),
     ("💍 · Contea degli Hobbit, La Shire", "The Shire, Lord of the Rings Peter Jackson trilogy aesthetic, rolling green hills of Hobbiton, round hobbit hole doors with circular windows, manicured gardens with giant vegetables, Party Tree in background, warm afternoon golden light, Bag End chimney smoke, Howard Shore pastoral score visual energy, photorealistic New Zealand landscape"),
     ("🌋 · Monte Fato, Mordor, Signore degli Anelli", "Mount Doom, Mordor, Lord of the Rings Peter Jackson, active volcanic crater edge with molten lava rivers, Barad-dûr tower with lidless Eye of Sauron in dark sky, ash falling like snow, red hellish atmosphere, extreme heat haze, Howard Shore dramatic score visual energy, photorealistic WETA Workshop cinematic quality"),
     ("🧝 · Rivendell, Ultima Casa Accogliente", "Rivendell, Lord of the Rings, elven architecture of waterfalls and elegant stone bridges, autumn forest canopy in gold and amber, Hall of Fire interior with carved pillars, Alan Lee concept art aesthetic, Howard Shore elven theme visual atmosphere, long shadows and mist over the valley, photorealistic Peter Jackson trilogy quality"),
@@ -391,29 +336,18 @@ LOCATION_POOL = [
 
     # ══ 👾 ALIEN — stile H.R. Giger ════════════════════════════════════════════
     ("👾 · Alien — corridoio biomeccanico della nave", "H.R. Giger biomechanical corridor, deep space derelict spacecraft interior, ribbed organic walls fused with industrial metal, bioluminescent slime trails, ovomorphs eggs in pale mist on floor, motion tracker blinking green, single emergency red light beam cutting through darkness, claustrophobic tunnel perspective, Ridley Scott Alien 1979 cinematic atmosphere, photorealistic horror science fiction"),
-    ("👾 · Alien — hive chamber, uova e resina", "Xenomorph hive, Aliens 1986 James Cameron aesthetic, cavernous biomechanical chamber coated in dark organic resin secretions, hundreds of eggs in rows, faint blue-green bioluminescent glow from egg openings, cocooned forms in walls, acid burn scars on floor, atmospheric fog, hellish alien architecture, photorealistic cinematic horror"),
-    ("👾 · Alien — Engineer spacecraft, sala della mappa stellare", "Prometheus 2012 Ridley Scott, Engineer derelict spacecraft interior, vast circular orrery chamber with holographic star map projecting galaxy in centre, black stone monumental architecture, murals carved in stone showing space jockey figures, green bioluminescent light, ancient alien grandeur and cosmic dread, photorealistic IMAX cinematic quality"),
     ("👾 · Alien — pianeta LV-426, tempesta di sabbia", "LV-426 exomoon surface, Alien franchise atmosphere, perpetual violent electrical storm, acidic orange-brown sky with lightning, barren volcanic rock plain, crashed spacecraft silhouette on distant horizon, abandoned colony ruins, terraformer cooling towers venting steam, no breathable atmosphere, desolate hostile alien world, photorealistic science fiction"),
 
     # ══ 🚀 LOST IN SPACE ═══════════════════════════════════════════════════════
-    ("🚀 · Lost in Space — Jupiter 2 su pianeta alieno", "Lost in Space Netflix 2018 reboot aesthetic, Jupiter 2 spacecraft landed on alien planet surface, dramatic alien sky with unusual colored moons, crystalline rock formations, Robinson family campsite with advanced equipment, Robot B9 standing sentinel nearby, alien plant life in foreground, survival camp atmosphere, photorealistic cinematic science fiction"),
-    ("🚀 · Lost in Space — foresta aliena con Robot", "Lost in Space 2018 Netflix, dense alien forest with bioluminescent blue-white tree trunks, alien fauna in shadows, Robot B9 standing tall in dramatic light, emergency flares casting orange glow, ground covered in iridescent alien moss, survival gear scattered, atmospheric fog, photorealistic cinematic science fiction"),
-    ("🚀 · Lost in Space — cockpit del Jupiter 2", "Jupiter 2 spacecraft cockpit interior, Lost in Space Netflix aesthetic, curved panoramic viewport showing alien planet atmosphere below, holographic navigation displays, advanced control panels in warm amber emergency lighting, zero-gravity handholds, survival equipment secured to walls, photorealistic hard science fiction"),
 
     # ══ 🏝️ LOST ════════════════════════════════════════════════════════════════
     ("🏝️ · Lost — spiaggia dei sopravvissuti, relitto 815", "Lost ABC TV 2004, tropical beach crash site, Oceanic Airlines Flight 815 wreckage scattered on white sand, burning fuselage section, luggage and debris in surf, tropical jungle wall behind, golden afternoon light, distant smoke column rising, survivors in background tending fires, palm trees, desperate beauty of isolation, photorealistic cinematic TV drama"),
-    ("🏝️ · Lost — la Stazione Cigno DHARMA sotterranea", "The Swan station, Lost ABC TV, underground DHARMA Initiative bunker, 1970s institutional aesthetic, harvest gold and avocado green appliances, pneumatic tube system, hieroglyph countdown timer on CRT monitor, long institutional corridor, DHARMA Initiative logos on walls, emergency lighting, mysterious computer terminal, photorealistic 1970s retrofuturist bunker"),
-    ("🏝️ · Lost — giungla con la luce nera del Fumo", "Lost island jungle, ABC TV, dense tropical jungle interior, flickering black mechanical smoke entity moving between trees, bioluminescent vegetation, ancient carved stone wall with hieroglyphs, supernatural golden light through canopy, mysterious wheel buried in ground, photorealistic cinematic mystery drama"),
 
     # ══ 🦖 PREDATOR ════════════════════════════════════════════════════════════
     ("🦖 · Predator — giungla del Guatemala, caccia", "Predator 1987 John McTiernan, dense Central American jungle canopy, oppressive humid heat haze, thermal vision perspective overlay in oranges and reds optionally visible, camouflaged Predator shimmer partially visible in canopy, mud-covered tree trunks, guerrilla camp remnants, photorealistic action film aesthetic"),
-    ("🦖 · Predator — nave madre Yautja, trofeo chamber", "Predator spacecraft interior, Yautja trophy room, biomechanical alien aesthetic with curved organic walls, skulls and spinal columns of various species mounted as trophies, plasma caster weapons on racks, glowing alien technology panels, ritual ceremonial lighting in copper and orange, alien civilisation war culture, photorealistic science fiction"),
-    ("🦖 · Predator — downtown Los Angeles di notte", "Predator 2 1990, downtown Los Angeles urban warfare night scene, rain-slicked streets, neon signs reflecting in puddles, rooftop pursuit perspective, thermal overlay optionally visible, police sirens in background, 1990s urban action cinema aesthetic, photorealistic"),
 
     # ══ 🤖 TRANSFORMERS ════════════════════════════════════════════════════════
     ("🤖 · Transformers — Autobot City sotto attacco", "Transformers Michael Bay aesthetic, Autobot City under Decepticon assault, enormous Cybertronian robots clashing in urban environment, explosions and vehicle transforms in motion, NEST military vehicles in foreground, dawn light breaking over destruction, photorealistic ILM visual effects cinematic quality"),
-    ("🤖 · Transformers — Cybertron, città di Iacon", "Planet Cybertron, Transformers, metallic alien world entirely of living metal and machinery, city of Iacon with towering geometric spires, Energon energy rivers glowing blue between buildings, massive robotic citizens moving in background, binary star system in sky, epic science fiction world-building, photorealistic"),
-    ("🤖 · Transformers — bunker Sector Seven", "Sector Seven government facility, Transformers 2007, vast underground Hoover Dam bunker, giant frozen Cybertronian robot suspended in ice chamber, military personnel in hazmat suits, amber emergency lighting, classified technology racks, photorealistic US government black site aesthetic"),
 
     # ══ 🎬 PIXAR — soggetto reale nel mondo animato ═════════════════════════════
     ("🎬 · Pixar — soggetto in Toy Story, camera di Andy", "Live-action person inserted into Pixar Toy Story animated world, Mary Poppins genre-blend composite of real human with animated characters, subject standing in Andy's bedroom surrounded by animated Woody and Buzz Lightyear toys, Pixar Studio lighting on animated objects, cinematic colour grade unifying live-action and animation"),
@@ -423,7 +357,6 @@ LOCATION_POOL = [
 
     # ══ 🏰 DISNEY — soggetto reale nel mondo animato ════════════════════════════
     ("🏰 · Disney — soggetto nella Bella e la Bestia, sala da ballo", "Beauty and the Beast 1991 Disney, live-action person dancing in animated enchanted ballroom, Lumiere candlestick and Cogsworth clock animated around subject, golden candlelight, enchanted rose under glass dome visible, Alan Menken score visual romance, Mary Poppins real-human-in-cartoon-world aesthetic"),
-    ("🏰 · Disney — soggetto in Fantasia, lo stregone apprendista", "Fantasia 1940 Disney, live-action person in animated Sorcerer's Apprentice sequence, magical brooms carrying water buckets in background, enchanted workshop flooding, Mickey Mouse's sorcerer hat nearby, Paul Dukas symphonic colour, Mary Poppins hybrid human-animation composite, classical animation cel aesthetic"),
     ("🏰 · Disney — soggetto ad Arendelle innevata, Frozen", "Frozen Disney animated world, live-action person in animated Arendelle village in winter, animated villagers, Elsa's ice palace on mountain above, magical snowflakes drifting, warm Norwegian architectural detail, Mary Poppins-style real human integrated into Disney animation world"),
     ("🏰 · Disney — soggetto su Pride Rock, Il Re Leone", "The Lion King 1994 Disney, live-action person standing on animated Pride Rock overlooking African savanna at sunrise, animated wildebeest herds below, Hans Zimmer Circle of Life visual grandeur, painted sky in gold orange purple, Mary Poppins human-cartoon world fusion, epic Disney composite"),
 ]
