@@ -48,7 +48,7 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 **Nota (27/11/2026, sera):** volto reale a confronto con Flow — shared 3.0.2, Vogue 5.0.2 (`Vogue_502.py`), Atelier 3.0.4 (`Atelier_304.py`), Surprise 3.0.2 (`Surprise_302.py`); lanciatori aggiornati. Vedi sezione 2unquadragesima.
 
-**Nota (29/11/2026):** location di Surprise — `LOCATION_POOL` 254 → 181, Surprise 3.0.3 (`Surprise_303.py`); lanciatore `surprise.py` aggiornato. Vedi sezione 2quattuorquadragesima.
+**Nota (29/11/2026):** location di Surprise — `LOCATION_POOL` 254 → 181, Surprise 3.0.3 (`Surprise_303.py`); lanciatore `surprise.py` aggiornato. Vedi sezione 2quattuorquadragesima. Il file HANDOFF è stato rinominato `HANDOFF-MASTER-27novembre2026.md` → `HANDOFF-MASTER-29novembre2026.md` (il nome porta sempre la data dell'ultimo aggiornamento, per decisione di Walter).
 
 **Nota (28/11/2026, sera):** disegni nello stile originale — shared 3.0.4, Atelier 3.0.6 (`Atelier_306.py`), Vogue 5.0.3 (`Vogue_503.py`); lanciatori `atelier.py` e `vogue.py` aggiornati. Vedi sezione 2triquadragesima.
 
