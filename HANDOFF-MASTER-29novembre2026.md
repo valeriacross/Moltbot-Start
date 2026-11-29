@@ -48,7 +48,7 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 **Nota (27/11/2026, sera):** volto reale a confronto con Flow — shared 3.0.2, Vogue 5.0.2 (`Vogue_502.py`), Atelier 3.0.4 (`Atelier_304.py`), Surprise 3.0.2 (`Surprise_302.py`); lanciatori aggiornati. Vedi sezione 2unquadragesima.
 
-**Nota (29/11/2026, dipendenze):** `requirements.txt` — pyTelegramBotAPI 4.37.1, google-genai ≥2.34.0,<3. Pillow 13.0.0 e google-genai 3.x non adottati (vedi commento nel file). Nessun file di bot cambiato.
+**Nota (29/11/2026, dipendenze):** `requirements.txt` — pyTelegramBotAPI 4.37.1, google-genai ≥2.34.0,<3. poi (secondo giro) Pillow `<13` e google-genai ≥3.6.1,<4 (default API v1; non provato con chiamata reale). Nessun file di bot cambiato.
 
 **Nota (29/11/2026):** location di Surprise — `LOCATION_POOL` 254 → 181, Surprise 3.0.3 (`Surprise_303.py`); lanciatore `surprise.py` aggiornato. Vedi sezione 2quattuorquadragesima. Il file HANDOFF è stato rinominato `HANDOFF-MASTER-27novembre2026.md` → `HANDOFF-MASTER-29novembre2026.md` (il nome porta sempre la data dell'ultimo aggiornamento, per decisione di Walter).
 
