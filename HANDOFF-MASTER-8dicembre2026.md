@@ -1,5 +1,5 @@
 # HANDOFF MASTER — Valeria Cross AI · Moltbot
-**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere)
+**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere); notte: esito delle prove
 **Da:** Walter Caponi
 **Per:** prossima sessione Claude
 
@@ -91,7 +91,7 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 | `Architect_400.py` | **4.0.0** | homely-annabelle/thearchitect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Atelier_308.py` | **3.0.8** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Surprise_304.py` | **3.0.4** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Surprise_304.py` | **3.0.4** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
 **Totale chiavi API: 10** (Atelier 5 + Vogue 2 + Architect 1 + Filtro 1 + Surprise 1) — tutte e 10 confermate su progetti Google Cloud distinti il 04/07 (vedi sezione 2quinquies). Prima di quella verifica, Filtro e Surprise condividevano la stessa chiave fisica per un errore di assegnazione: risolto.
 
@@ -124,6 +124,15 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 *Rollback.* Atelier 3.0.7 e Vogue 5.0.3 girano anche con shared 3.0.6; Atelier 3.0.8 e Vogue 5.0.4 **non** girano con shared 3.0.5 (importano `object_style_of`). Surprise 3.0.3 gira con entrambi.
 
 *Da fare per Walter.* Redeploy di tutti i servizi se non parte da solo. Prove: la foto della statua in giardino con Atelier Shooting Editorial (deve arrivare "🗿 Rilevata statua o opera"); una foto normale per vedere la coppa C; Vogue con una statua. Excel: versioni dei 4 file.
+
+*Esito delle prove (08/12, notte).* Nessun bot modificato, su decisione di Walter.
+- **Deploy `eb41549`:** Atelier, Filtro e Architect ok; Surprise ok (`/start` 3.0.4 · 08/12/2026). Vogue: versione 5.0.4 non ancora confermata con `/start`.
+- **Statue:** funziona. Avviso "🗿 Rilevata statua o opera: stone garden statue"; con NB3 Valeria esce come statua di pietra nel giardino reale, occhiali e barba scolpiti, in 2 generazioni su 2.
+- **Coppa C:** Walter genera quasi sempre con **NB 2.1** (NB3 ha poche generazioni al giorno, finite l'08/12). Con il prompt 3.0.6 il seno è "decisamente diminuito". Prova in Flow con una riga in più dopo COEXISTENCE: "The C-cup bust keeps its natural rounded volume, visible under clothing in every shot." — 2×4 immagini, giudicate buone da Walter. **Decisione: nessuna modifica ai bot, la riga non è nel codice.** Se serve più volume, è la prima modifica da fare (`VALERIA_BODY_STRONG` in shared, dopo COEXISTENCE), prima di rimettere il blocco BUST VOLUME.
+- **Foto del volto:** ipotesi scartata. Walter ha provato primi piani di ogni tipo, sempre foto reali, e il risultato non cambia. In Flow allega solo il volto, mai la foto di riferimento della scena.
+- **Vogue:** Flow non genera video con nudo, nemmeno da una statua o senza immagine di riferimento. È un limite del modello video, non del bot.
+- **Deploy automatico di Vogue:** da controllare in Koyeb → servizio vogue → Settings → sezione Source (ramo e opzione autodeploy).
+- **Nome Koyeb di Surprise** corretto in `near-damara/surprise1` (era `surprise1/sorpresa`).
 
 ---
 
