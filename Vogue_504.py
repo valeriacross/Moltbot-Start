@@ -4,7 +4,7 @@ from shared300 import GeminiClient, HealthServer, is_allowed, genai_types, analy
 from shared300 import VALERIA_BODY_STRONG, VALERIA_WATERMARK, VALERIA_TEXTURE_LOCK
 from shared300 import VALERIA_HAIR_TEXT, VALERIA_BEARD_TEXT, VALERIA_GLASSES_COLORS, glasses_text
 from shared300 import generate_caption, review_and_fix, SHARED_VERSION, SHARED_DATE, body_art_clause, multi_subject_clause, MODEL
-from shared300 import ART_STYLE_SECTION, art_style_of, art_style_clause, apply_art_style
+from shared300 import ART_STYLE_SECTION, art_style_of, object_style_of, art_style_clause, apply_art_style
 
 # --- VERSIONE ---
 # CHANGELOG 2.1.0 (17/07/2026): cambio di motore, non un patch — versione
@@ -258,8 +258,13 @@ from shared300 import ART_STYLE_SECTION, art_style_of, art_style_clause, apply_a
 # LOCK dopo il DNA e apply_art_style() sostituisce le parole di realismo prima e dopo
 # review_and_fix(); il bot avvisa con "🎨 Rilevato disegno". Con una foto o una clip reale il prompt
 # è identico alla 5.0.2. Rollback: Vogue_502.py da Git.
-VERSION = "5.0.3"
-VERSION_DATE = "28/11/2026"
+# CHANGELOG 5.0.4 (08/12/2026): statue e opere, su richiesta di Walter (vedi shared 3.0.6). Se la foto
+# o la clip mostra un oggetto (statua, manichino, cera, bambola, quadro in un ambiente reale)
+# art_style_clause() aggiunge l'ARTWORK OBJECT LOCK e _notify_style() avvisa con "🗿 Rilevata statua o
+# opera". La coppa C arriva da VALERIA_BODY_STRONG di shared, nessun testo locale. Gira solo con
+# shared 3.0.6 (importa object_style_of). Rollback: Vogue_503.py da Git, che gira anche con shared 3.0.6.
+VERSION = "5.0.4"
+VERSION_DATE = "08/12/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -570,9 +575,13 @@ def _finalize_video(scene_desc):
 def _notify_style(cid, scene_desc):
     """5.0.3 — avviso a Walter quando l'analisi rileva un disegno o un'animazione."""
     st = art_style_of(scene_desc)
+    ob = object_style_of(scene_desc)
     if st:
         bot.send_message(cid, f"🎨 <b>Rilevato disegno:</b> {html.escape(st[0])}\n"
                               "Il prompt mantiene lo stile originale.")
+    elif ob:
+        bot.send_message(cid, f"🗿 <b>Rilevata statua o opera:</b> {html.escape(ob[0])}\n"
+                              "Valeria diventa la stessa opera, nello stesso materiale.")
 
 # --- KEYBOARD POST-PROMPT ---
 def get_after_prompt_keyboard():

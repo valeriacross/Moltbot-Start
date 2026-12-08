@@ -1,9 +1,24 @@
 """
 shared300.py — Valeria Cross AI · Oggetti comuni a tutti i bot
-Versione: 3.0.5
+Versione: 3.0.6
 
 REGOLA: questo file si aggiorna SEMPRE in-place con lo stesso nome shared300.py.
 Non rinominare mai in shared301.py o simili — tutti i bot importano da shared300.
+CHANGELOG 3.0.6 (08/12/2026): coppa C e statue/opere, su richiesta di Walter.
+  - VALERIA_BODY_STRONG: "FULL D-CUP BUST — prominent, natural, clearly visible" diventa "Natural
+    C-cup bust, proportionate to the frame, visible under clothing". Tolto il blocco "BUST VOLUME —
+    ALWAYS VISIBLE" (inserito in 2.4.x contro il corpo che tornava maschile: se il problema torna,
+    è il primo indiziato). VALERIA_BODY_SAFE invariato.
+  - ART STYLE: nuovo valore "OBJECT | nome | materiale" quando la figura è un oggetto fatto a mano
+    fotografato in un ambiente reale (statua o scultura in qualsiasi materiale, manichino, statua di
+    cera, bambola o action figure, quadro appeso o su cavalletto). Prima una foto di statua usciva
+    PHOTOGRAPH e la statua nuda veniva trattata come persona vera. Un'opera che riempie tutta
+    l'immagine resta DRAWING; body painting e trucco su persona vera restano PHOTOGRAPH.
+  - Nuova object_style_of(desc). art_style_clause() con OBJECT restituisce l'ARTWORK OBJECT LOCK:
+    Valeria diventa lo stesso oggetto, nello stesso materiale (volto, capelli, barba, occhiali,
+    corpo), dentro l'ambiente fotografato reale. apply_art_style() continua a valere solo per DRAWING.
+  - review_and_fix(): regola 10 e controllo post-revisione sul nuovo blocco, aggiunti solo quando il
+    blocco è nel prompt. Con foto e disegni le istruzioni di revisione sono identiche alla 3.0.5.
 CHANGELOG 3.0.5 (08/12/2026): tolto il volto a testo, su richiesta di Walter (non lo usa).
   - Rimossi valeria_face_text(), VALERIA_FACE_TEXT e VALERIA_GLASSES_RULE_TEXT (usata solo dal volto a
     testo), il ramo face_mode="text" di _review_rules() e il parametro face_mode di
@@ -750,7 +765,7 @@ __all__ = [
     'build_valeria_identity', 'generate_caption', 'generate_mini_caption', 'generate_mini_prompt',
     'review_and_fix', 'multi_subject_clause', 'has_multiple_figures',
     'body_art_clause', 'BODY_ART_EXCEPTION_TEXT',
-    'ART_STYLE_SECTION', 'art_style_of', 'art_style_clause', 'apply_art_style',
+    'ART_STYLE_SECTION', 'art_style_of', 'object_style_of', 'art_style_clause', 'apply_art_style',
     'analyze_scene', 'genai_types', 'MODEL', 'MODEL_LITE', 'detect_mime_type',
     'SHARED_VERSION', 'SHARED_DATE',
 ]
@@ -782,8 +797,8 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.5"
-SHARED_VERSION = "3.0.5"   # aggiornare ad ogni modifica
+VERSION = "3.0.6"
+SHARED_VERSION = "3.0.6"   # aggiornare ad ogni modifica
 SHARED_DATE    = "08/12/2026"  # aggiornare ad ogni modifica
 
 logger.info(f"📦 shared300.py v{VERSION} ({SHARED_DATE}) caricato — MODEL={MODEL} fallback={MODEL_FALLBACKS}")
@@ -875,18 +890,15 @@ VALERIA_BODY_TONE = (
 
 VALERIA_BODY_STRONG = (
     "**MANDATORY BODY — FEMININE SILHOUETTE, HELD EXACTLY AS DESCRIBED:**\n"
-    "**Feminine hourglass proportions, 180cm, 75kg. FULL D-CUP BUST — prominent, natural, clearly visible. "
-    "Defined narrow waist, shapely rounded hips, toned shapely thighs.**\n"
+    "**Feminine hourglass proportions, 180cm, 75kg. Natural C-cup bust, proportionate to the frame, "
+    "visible under clothing. Defined narrow waist, shapely rounded hips, toned shapely thighs.**\n"
     + VALERIA_BODY_TONE +
     "Completely smooth, hairless skin on the torso, arms and legs. "
     "Smooth porcelain skin. PHOTOGRAPHIC UNITY: skin tone, warmth and texture perfectly continuous "
     "from face → neck → shoulders → chest → arms.\n"
     "**⚠️ COEXISTENCE — CRITICAL:** The silver-grey beard on the face and the feminine body coexist "
     "together in the same image, exactly as described — the beard stays exactly as specified above, "
-    "the body stays exactly as specified here, both simultaneously, unchanged.\n"
-    "**⚠️ BUST VOLUME — ALWAYS VISIBLE:** The full D-cup bust stays fully three-dimensional, rounded and "
-    "clearly visible in every image, under any clothing, framing or pose — never flattened, minimized or "
-    "omitted, identically whether the skin is bare or covered.\n\n"
+    "the body stays exactly as specified here, both simultaneously, unchanged.\n\n"
 )
 
 VALERIA_BODY_SAFE = (
@@ -1050,7 +1062,8 @@ def sheer_fabric_clause(scene_description: str) -> str:
 # Usata da Atelier e Vogue (analyze_scene(..., detect_style=True)); Filtro resta escluso.
 # Il nome breve evita nomi di studi e marchi: lo stile passa a Flow attraverso i tratti visivi.
 ART_STYLE_SECTION = (
-    "ART STYLE: [Decide whether this image is a real photograph or a drawn or rendered artwork. "
+    "ART STYLE: [Decide whether this image is a real photograph, a drawn or rendered artwork, or a real "
+    "photograph whose main figure is a man-made object. "
     "Write exactly 'PHOTOGRAPH' for a real photograph, including retouched or filtered photos. "
     "Write 'DRAWING | <short generic style name, at most 6 words> | <detailed style description>' for "
     "any non-photographic artwork: cartoon, 3D animated film look, hand-drawn animation, anime, manga, "
@@ -1059,28 +1072,59 @@ ART_STYLE_SECTION = (
     "no studio, brand or artist names: line work (presence, thickness and colour of outlines), colouring "
     "(flat, cel-shaded, painterly, gradients, texture of the medium), shading and light treatment, level "
     "of detail, and how bodies and faces are stylised (proportions, eye size, simplification). Example: "
-    "'DRAWING | 3D animated cartoon | soft rounded shapes, smooth glossy surfaces...'. All the other "
+    "'DRAWING | 3D animated cartoon | soft rounded shapes, smooth glossy surfaces...'. "
+    "Write 'OBJECT | <short generic name of the object, at most 6 words> | <material, surface, colour "
+    "and craftsmanship>' when the image is a real photograph whose main figure is a man-made object "
+    "instead of a living person: a statue or sculpture in any material (marble, bronze, stone, wood, "
+    "terracotta, plaster), a mannequin, a wax figure, a doll or action figure, or a painting or drawing "
+    "displayed in a real space (hanging on a wall, on an easel). Use no brand or artist names. Example: "
+    "'OBJECT | marble statue | white veined marble, smooth polished surface, classical carving'. A living "
+    "person with body paint, makeup, costume or a statue-like pose is PHOTOGRAPH; an artwork that fills "
+    "the whole image is DRAWING. All the other "
     "sections below describe the content of the artwork as usual.]\n\n"
 )
-_ART_STYLE_RE = re.compile(r"ART STYLE\W*(DRAWING|PHOTOGRAPH)\b(.*?)(?=\n\s*\n|\Z)", re.IGNORECASE | re.DOTALL)
+_ART_STYLE_RE = re.compile(r"ART STYLE\W*(DRAWING|PHOTOGRAPH|OBJECT)\b(.*?)(?=\n\s*\n|\Z)", re.IGNORECASE | re.DOTALL)
 
-def art_style_of(scene_description: str):
-    """(nome, descrizione) se il campo ART STYLE dell'analisi dice DRAWING, altrimenti None
-    (foto, campo assente, analisi fatta senza detect_style)."""
+def _style_parts(scene_description: str, kind: str, default_name: str):
+    """(nome, descrizione) se il campo ART STYLE dell'analisi è del tipo kind, altrimenti None."""
     if not scene_description:
         return None
     m = _ART_STYLE_RE.search(scene_description)
-    if not m or m.group(1).upper() != "DRAWING":
+    if not m or m.group(1).upper() != kind:
         return None
     parts = [p.strip(" \t\n*[]'\"—–-.") for p in m.group(2).split("|")]
     parts = [p for p in parts if p]
-    name = parts[0] if parts else "drawn"
+    name = parts[0] if parts else default_name
     descr = " ".join(parts[1:]) if len(parts) > 1 else name
     return name, descr
 
+def art_style_of(scene_description: str):
+    """(nome, descrizione) se il campo ART STYLE dell'analisi dice DRAWING, altrimenti None
+    (foto, oggetto, campo assente, analisi fatta senza detect_style)."""
+    return _style_parts(scene_description, "DRAWING", "drawn")
+
+def object_style_of(scene_description: str):
+    """3.0.6 — (nome, materiale) se il campo ART STYLE dice OBJECT (statua, manichino, cera, bambola,
+    quadro in un ambiente reale), altrimenti None."""
+    return _style_parts(scene_description, "OBJECT", "sculpture")
+
 def art_style_clause(scene_description: str) -> str:
-    """Blocco ART STYLE LOCK SOLO se l'analisi ha rilevato un disegno — altrimenti stringa vuota.
-    Usare subito dopo il COLOR LOCK, come sheer_fabric_clause()."""
+    """Blocco ART STYLE LOCK se l'analisi ha rilevato un disegno, ARTWORK OBJECT LOCK se ha rilevato
+    un oggetto (3.0.6) — altrimenti stringa vuota. Usare subito dopo il COLOR LOCK."""
+    ob = object_style_of(scene_description)
+    if ob:
+        name, descr = ob
+        return (
+            "**⚠️ ARTWORK OBJECT LOCK — ABSOLUTE PRIORITY:** The reference image shows a man-made object "
+            f"photographed in a real setting — {name}: {descr}. The subject is rendered as this same kind of "
+            f"object ({name}), made entirely in the same medium and material, with the same surface, finish, "
+            "colour and craftsmanship as the reference. The face, hair, beard, eyeglasses, body, skin and any "
+            "garment or drapery all belong to the object and are made in that material. The subject's identity "
+            "stays complete and recognisable exactly as described in this prompt (face, hair, beard, eyeglasses, "
+            "body shape, body art), translated into the material; the skin descriptions in this prompt describe "
+            "the surface of the object. The setting, background, lighting and camera stay those of a real "
+            "photograph, exactly as described. The object and its material stay identical in every shot.\n\n"
+        )
     st = art_style_of(scene_description)
     if not st:
         return ""
@@ -1379,6 +1423,15 @@ _REVIEW_REQUIRED = (
     ("movimento riprodotto", r"Reproduce the exact movement"),
     ("movimento inventato", r"Invent a natural, cinematic movement"),
     ("ART STYLE LOCK", r"ART STYLE LOCK"),                     # 3.0.4
+    ("ARTWORK OBJECT LOCK", r"ARTWORK OBJECT LOCK"),           # 3.0.6
+)
+# 3.0.6 — regola aggiunta alla revisione solo quando il prompt contiene l'ARTWORK OBJECT LOCK,
+# così con foto e disegni le istruzioni di revisione restano identiche alla 3.0.5.
+_REVIEW_OBJECT_RULE = (
+    "10. ARTWORK OBJECT: the prompt contains an ARTWORK OBJECT LOCK block — keep the block word for word. "
+    "The subject is that object, made in that material (face, hair, beard, eyeglasses and body included), "
+    "inside a real photographed setting: keep the photographic words for the setting, camera and light, "
+    "and read every skin description as the surface of the object.\n\n"
 )
 # 2.4.21 — un preambolo tipo "Here is the corrected prompt:" e le intestazioni che finiscono
 # con ":" o ":**" (troncamento subito dopo il titolo di un blocco) non sono revisioni valide.
@@ -1506,6 +1559,7 @@ def review_and_fix(prompt: str, client: 'GeminiClient', face_mode: str = "photo"
             "9. ART STYLE: ONLY if the prompt contains an ART STYLE LOCK block — the whole prompt describes an "
             "artwork in that art style: keep the block word for word and keep every rendering word consistent "
             "with that style (the subject is drawn in the style, with the same identity).\n\n"
+            + (_REVIEW_OBJECT_RULE if "ARTWORK OBJECT LOCK" in prompt else "") +
             f"PROMPT TO REVIEW:\n\n{prompt}"
         )
         logger.info("🔍 review_and_fix: avviata")

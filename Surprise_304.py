@@ -111,8 +111,11 @@ from shared300 import valeria_face, VALERIA_BODY_STRONG, VALERIA_WATERMARK
 # almeno una voce per Alien, Lost in Space, Lost, Predator e Transformers. Nessuna modifica alla
 # logica: il pool si usa per contenuto, non per indice. /pride e gli altri pool invariati.
 # Rollback: Surprise_302.py da Git.
-VERSION = "3.0.3"
-VERSION_DATE = "29/11/2026"
+# CHANGELOG 3.0.4 (08/12/2026): coppa C, su richiesta di Walter (vedi shared 3.0.6). Il riepilogo del
+# corpo dice "C-cup bust" e il prompt locale "natural C-cup bust" al posto di "D-cup bust". Nessun'altra
+# modifica. Rollback: Surprise_303.py da Git.
+VERSION = "3.0.4"
+VERSION_DATE = "08/12/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -1046,7 +1049,7 @@ def _mini_prompt_from_scenario(scenario, tipo):
         f"🎨 <b>Style:</b> {html.escape(_short(scenario.get('style', ''), 200))}\n"
         f"💃 <b>Pose:</b> {html.escape(_short(scenario.get('pose', ''), 200))}\n"
         f"✨ <b>Mood:</b> {html.escape(_short(scenario.get('mood', ''), 200))}\n"
-        f"🏛 <b>Body:</b> Feminine hourglass, 180cm 75kg, D-cup bust, slim and toned, smooth skin"
+        f"🏛 <b>Body:</b> Feminine hourglass, 180cm 75kg, C-cup bust, slim and toned, smooth skin"
     )
 
 # --- /start ---
@@ -1766,7 +1769,7 @@ def _build_flag_prompt() -> str:
         "---\n\n"
         "**FACE:** Use the attached reference image — ZERO identity drift across all 6 panels.\n\n"
         "**BODY — HELD EXACTLY AS DESCRIBED:**\n"
-        "Feminine hourglass. Height 180 cm, D-cup bust, defined narrow waist, shapely hips. "
+        "Feminine hourglass. Height 180 cm, natural C-cup bust, defined narrow waist, shapely hips. "
         "Slim, firm, toned figure with a flat firm abdomen. "
         "Completely smooth, hairless skin throughout. Long slim legs.\n\n"
         "---\n\n"

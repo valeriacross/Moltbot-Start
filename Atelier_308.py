@@ -4,7 +4,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from shared300 import GeminiClient, HealthServer, is_allowed, analyze_scene, SHARED_VERSION, SHARED_DATE, MODEL
 from shared300 import EDITORIAL_WRAPPER, build_valeria_identity, generate_caption, review_and_fix, body_art_clause, multi_subject_clause, has_multiple_figures, sheer_fabric_clause
-from shared300 import art_style_of, art_style_clause, apply_art_style
+from shared300 import art_style_of, object_style_of, art_style_clause, apply_art_style
 from shared300 import VALERIA_HAIR_TEXT
 
 # --- LOGGING ---
@@ -350,7 +350,14 @@ logger = logging.getLogger(__name__)
 # rimosso). 170 prompt identici alla 3.0.6, verificato a runtime. Gira con shared 3.0.4 e 3.0.5.
 # Rollback: Atelier_306.py da Git, ma solo insieme a shared 3.0.4 (la 3.0.6 passa face_mode, che
 # shared 3.0.5 non accetta più).
-VERSION = "3.0.7"
+# CHANGELOG 3.0.8 (08/12/2026): coppa C e statue/opere, su richiesta di Walter (vedi shared 3.0.6).
+# Nelle 2 scene con il vestito adattato al corpo "D-cup bust" diventa "C-cup bust"; nel blocco
+# IDENTITY LOCK "full bust" diventa "natural C-cup bust". Se l'analisi rileva un oggetto (statua,
+# manichino, cera, bambola, quadro in un ambiente reale) il bot avvisa con "🗿 Rilevata statua o
+# opera" e art_style_clause() aggiunge l'ARTWORK OBJECT LOCK; il resto del prompt non cambia.
+# Gira solo con shared 3.0.6 (importa object_style_of). Rollback: Atelier_307.py da Git, che gira
+# anche con shared 3.0.6.
+VERSION = "3.0.8"
 VERSION_DATE = "08/12/2026"
 TOKEN   = os.environ.get("TELEGRAM_TOKEN_CLOSET")
 
@@ -459,7 +466,7 @@ FILTERS = {
                     "Warm natural light entering from a large window (left side), creating golden reflections and soft shadows on skin and fabrics. "
                     "Neutral background, minimal bright room.\n\n"
                     "**Outfit:** Faithfully reproduce the exact garment from the reference photo provided: same model, same colors, same central decoration, "
-                    "same fabric details, adapted to body proportions (D-cup bust, hourglass figure, slim toned build) without changing design or color.\n\n"
+                    "same fabric details, adapted to body proportions (C-cup bust, hourglass figure, slim toned build) without changing design or color.\n\n"
                     "**Style:** Soft but directional lights: warm highlights on body high points (shoulders, bust, abdomen, thighs), "
                     "soft shadows in sheet folds. Luminous and natural skin. Intimate, sophisticated, photographic atmosphere, zero vulgarity.\n\n"
                 ),
@@ -476,7 +483,7 @@ FILTERS = {
                     "Soft diffused lighting with warm nocturnal ambient light, accent lamps creating an intimate, elegant and cinematic atmosphere. "
                     "Soft shadows, controlled contrast, natural and realistic skin rendering.\n\n"
                     "**Outfit:** Faithfully reproduce the exact garment from the reference photo provided: same model, same colors, same central decoration, "
-                    "same fabric details, adapted to body proportions (D-cup bust, hourglass figure, slim toned build) without changing design or color.\n\n"
+                    "same fabric details, adapted to body proportions (C-cup bust, hourglass figure, slim toned build) without changing design or color.\n\n"
                     "**Technical:** f/2.8, ISO 200, 1/160s, 85mm, soft cinematic depth of field, natural bokeh, warm diffused light, "
                     "ultra-detailed glossy finish, neutral color calibration, ultra-realistic 8K.\n\n"
                 ),
@@ -764,7 +771,7 @@ def _face_locks(scope: str = "single") -> str:
     scope="single": filtro e scatto singolo. scope="mosaic": mosaico a 4 scatti.
     Il volto rimanda sempre alla foto allegata (3.0.7: tolto il ramo del volto a testo)."""
     mosaic = scope == "mosaic"
-    shape = "the feminine hourglass silhouette, full bust and slim, firm, toned build described above"
+    shape = "the feminine hourglass silhouette, natural C-cup bust and slim, firm, toned build described above"
     body = (
         "The body keeps " + shape + ", with completely "
         "smooth, hairless skin on the torso, arms and legs"
@@ -1156,9 +1163,13 @@ def handle_photo(m):
             return
 
         _style = art_style_of(outfit_desc)
+        _object = object_style_of(outfit_desc)
         if _style:
             bot.send_message(cid, f"🎨 <b>Rilevato disegno:</b> {html.escape(_style[0])}\n"
                                   "Il prompt mantiene lo stile originale.", parse_mode="HTML")
+        elif _object:
+            bot.send_message(cid, f"🗿 <b>Rilevata statua o opera:</b> {html.escape(_object[0])}\n"
+                                  "Valeria diventa la stessa opera, nello stesso materiale.", parse_mode="HTML")
 
         settings = user_settings[uid]
         mode = settings.get('mode', 'single')

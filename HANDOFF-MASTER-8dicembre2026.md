@@ -1,5 +1,5 @@
 # HANDOFF MASTER — Valeria Cross AI · Moltbot
-**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo)
+**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere)
 **Da:** Walter Caponi
 **Per:** prossima sessione Claude
 
@@ -46,6 +46,8 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 ## 2. STATO FILE ATTUALE (08/12/2026)
 
+**Nota (08/12/2026, sera):** coppa C e statue/opere — shared 3.0.6, Atelier 3.0.8 (`Atelier_308.py`), Vogue 5.0.4 (`Vogue_504.py`), Surprise 3.0.4 (`Surprise_304.py`); lanciatori `atelier.py`, `vogue.py`, `surprise.py` aggiornati. Vedi sezione 2sexquadragesima.
+
 **Nota (08/12/2026):** dipendenze tutte all'ultima versione (pyTelegramBotAPI 4.38.0, Pillow ≥13.0.0,<14, google-genai ≥3.8.0,<4) e volto a testo tolto dal codice (shared 3.0.5, Atelier 3.0.7, `Atelier_307.py`); lanciatore `atelier.py` aggiornato. Vedi sezione 2quinquadragesima. Il file HANDOFF è stato rinominato `HANDOFF-MASTER-29novembre2026.md` → `HANDOFF-MASTER-8dicembre2026.md`.
 
 **Nota (27/11/2026, sera):** volto reale a confronto con Flow — shared 3.0.2, Vogue 5.0.2 (`Vogue_502.py`), Atelier 3.0.4 (`Atelier_304.py`), Surprise 3.0.2 (`Surprise_302.py`); lanciatori aggiornati. Vedi sezione 2unquadragesima.
@@ -84,12 +86,12 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 | File | Versione | Koyeb service | Run command | Chiavi API |
 |------|---------|---------------|--------------|-----------|
-| `shared300.py` | **3.0.5** | (comune a tutti) | — | — |
-| `Vogue_503.py` | **5.0.3** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
+| `shared300.py` | **3.0.6** | (comune a tutti) | — | — |
+| `Vogue_504.py` | **5.0.4** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
 | `Architect_400.py` | **4.0.0** | homely-annabelle/thearchitect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Atelier_307.py` | **3.0.7** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
+| `Atelier_308.py` | **3.0.8** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Surprise_303.py` | **3.0.3** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Surprise_304.py` | **3.0.4** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
 **Totale chiavi API: 10** (Atelier 5 + Vogue 2 + Architect 1 + Filtro 1 + Surprise 1) — tutte e 10 confermate su progetti Google Cloud distinti il 04/07 (vedi sezione 2quinquies). Prima di quella verifica, Filtro e Surprise condividevano la stessa chiave fisica per un errore di assegnazione: risolto.
 
@@ -98,6 +100,30 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota versioning (corretta il 10/07):** il numero nel nome file **corrisponde sempre esattamente** alla VERSION interna, senza punti (es. `2.0.4` → `Atelier_204.py`, `3.0.2` → `Architect_302.py`) — non è un contatore progressivo indipendente. Su un salto di versione non incrementale (es. `2.0.6` → `3.0.0`), il nome file deve riflettere il nuovo numero di versione per intero, non "il prossimo della sequenza". Vedi sezione 2duodecies per il dettaglio dell'errore fatto e corretto in questa data.
 
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
+
+---
+
+## 2sexquadragesima. SESSIONE 08/12/2026, SERA — VERIFICA DEPLOY, COPPA C, STATUE E OPERE (SHARED 3.0.6, ATELIER 3.0.8, VOGUE 5.0.4, SURPRISE 3.0.4)
+
+*Verifica del deploy del pomeriggio (commit `331394f`).* Atelier, Vogue e Filtro sul commit giusto e funzionanti: Atelier ha generato un prompt vero (google-genai 3.8 ok), Filtro ha applicato un filtro a una foto (Pillow 13 ok, quindi Python di Koyeb ≥3.11). **Vogue era fermo alla 5.0.0 del 23/11**: non riceveva i push. Dopo il Redeploy manuale mostra 5.0.3. Da controllare in Settings di Vogue che il deploy automatico da `main` sia acceso. Filtro aveva **Privileged: True**: Walter l'ha spento. Architect e Surprise: commit e prova ancora da fare.
+
+*Diagnosi.* Un'immagine Shooting Editorial con NB3 aveva il corpo maschile e un vestito inventato. Il riferimento era una foto di una statua nuda in giardino: l'analisi l'aveva classificata `PHOTOGRAPH` con `OUTFIT: None`, Atelier aveva chiesto un soggetto senza vestiti, Flow aveva messo un vestito con i colori della palette e appiattito il busto. Gli occhiali erano corretti: con la foto del volto allegata vince la foto, il colore casuale vale solo senza foto.
+
+*Decisioni di Walter.* (1) Coppa C al posto della D, senza "FULL… prominent" e senza il blocco di insistenza. (2) Se il riferimento è una statua, un manichino, una statua di cera, una bambola o action figure, o un quadro in un museo, il risultato resta coerente con l'opera (come già per i disegni): Valeria diventa la stessa opera, occhiali e barba compresi nel materiale. (3) Vale per Atelier e Vogue. (4) Avviso su Telegram. Body painting e simili restano come sono.
+
+*Cosa è cambiato.*
+- **shared 3.0.6:** `VALERIA_BODY_STRONG` con "Natural C-cup bust, proportionate to the frame, visible under clothing"; tolto "BUST VOLUME — ALWAYS VISIBLE". `ART_STYLE_SECTION` con il terzo valore `OBJECT | nome | materiale`; `_ART_STYLE_RE` lo riconosce; nuova `object_style_of()`; `art_style_clause()` con OBJECT restituisce l'ARTWORK OBJECT LOCK (oggetto nello stesso materiale dentro l'ambiente fotografato reale); `apply_art_style()` solo per DRAWING. `review_and_fix()`: regola 10 e controllo del blocco solo quando il blocco c'è.
+- **Atelier 3.0.8:** "C-cup bust" nelle 2 scene col vestito adattato al corpo, "natural C-cup bust" nell'IDENTITY LOCK; avviso "🗿 Rilevata statua o opera".
+- **Vogue 5.0.4:** avviso "🗿 Rilevata statua o opera" in `_notify_style()`; il resto arriva da shared.
+- **Surprise 3.0.4:** "C-cup bust" nel riepilogo corpo e "natural C-cup bust" nel prompt locale.
+
+*Verificato offline.* 69 prompt (filtri e Shooting di Atelier, video di Vogue, blocchi di shared) prima/dopo su 5 scene: 57 identici salvo il testo della coppa; 12 della scena statua con in più solo l'ARTWORK OBJECT LOCK; nessun lock oggetto nelle altre scene; parole di realismo intatte con la statua. Istruzioni di revisione identiche per foto e disegni, regola 10 solo con il blocco. I 7 file compilano, Surprise si importa. Non provato: analisi vera di Gemini su una foto di statua, generazione in Flow.
+
+*Rischi.* Il blocco BUST VOLUME era stato messo contro il corpo che tornava maschile: se ricapita, è il primo indiziato. L'analisi ora sceglie fra tre valori: possibile che classifichi male un caso al limite (persona dipinta, manichino in vetrina). Vogue con una statua: il video può far muovere la statua.
+
+*Rollback.* Atelier 3.0.7 e Vogue 5.0.3 girano anche con shared 3.0.6; Atelier 3.0.8 e Vogue 5.0.4 **non** girano con shared 3.0.5 (importano `object_style_of`). Surprise 3.0.3 gira con entrambi.
+
+*Da fare per Walter.* Redeploy di tutti i servizi se non parte da solo. Prove: la foto della statua in giardino con Atelier Shooting Editorial (deve arrivare "🗿 Rilevata statua o opera"); una foto normale per vedere la coppa C; Vogue con una statua. Excel: versioni dei 4 file.
 
 ---
 
@@ -996,8 +1022,9 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 4. SHARED300.PY (ex C_SHARED100.PY) — STORICO COMPLETO FIX (v2.3.0 → v3.0.5)
+## 4. SHARED300.PY (ex C_SHARED100.PY) — STORICO COMPLETO FIX (v2.3.0 → v3.0.6)
 
+- **v3.0.6 (08/12/2026, sera):** coppa C senza blocco BUST VOLUME; ART STYLE con `OBJECT` (statue, manichini, cera, bambole, quadri in ambiente reale), `object_style_of()`, ARTWORK OBJECT LOCK, regola 10 di revisione. Vedi sezione 2sexquadragesima.
 - **v3.0.5 (08/12/2026):** tolto il volto a testo (codice dormiente dal 13/11): via `valeria_face_text()`, `VALERIA_FACE_TEXT`, `VALERIA_GLASSES_RULE_TEXT`, ramo `"text"` di `_review_rules()`, `face_mode` di `build_valeria_identity()`. Prompt identici, verificato a runtime. Vedi sezione 2quinquadragesima.
 - **v3.0.4 (28/11/2026):** disegni nello stile originale (`analyze_scene(detect_style=True)`, ART STYLE LOCK, `apply_art_style()`). Vedi sezione 2triquadragesima.
 - **v3.0.3 (28/11/2026):** SHEER FABRIC LOCK (`sheer_fabric_clause()`), analisi OUTFIT con trasparenza e colore della base; regola 7 di `review_and_fix()`. Vedi sezione 2duoquadragesima.
@@ -1053,8 +1080,10 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 5. VOGUE — STORICO E STATO (v5.0.2)
+## 5. VOGUE — STORICO E STATO (v5.0.4)
 
+- **v5.0.4 (08/12/2026, sera):** `Vogue_504.py`; avviso "🗿 Rilevata statua o opera"; ARTWORK OBJECT LOCK e coppa C da shared 3.0.6. Vedi sezione 2sexquadragesima.
+- **v5.0.3 (28/11/2026):** `Vogue_503.py`; disegni nello stile originale (ART STYLE LOCK, `apply_art_style()`, avviso "🎨 Rilevato disegno").
 - **v5.0.2 (27/11/2026, sera):** `Vogue_502.py`; `build_dna_video()`/`build_face_video()` con occhiali di colore casuale a ogni prompt. Vedi sezione 2unquadragesima.
 - **v5.0.1 (27/11/2026):** `Vogue_501.py`; DNA del video con corpo tonico (shared 3.0.1), capelli/barba/occhiali dalle costanti di shared (prima: capelli radi, barba "dense grey-white", occhiali bicolore asimmetrici). Vedi sezione 2quadragesima.
 
@@ -1105,8 +1134,9 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 7. ATELIER — STORICO E STATO (v3.0.7)
+## 7. ATELIER — STORICO E STATO (v3.0.8)
 
+- **v3.0.8 (08/12/2026, sera):** `Atelier_308.py`; "C-cup bust" nelle 2 scene e nell'IDENTITY LOCK; avviso "🗿 Rilevata statua o opera". Vedi sezione 2sexquadragesima.
 - **v3.0.7 (08/12/2026):** `Atelier_307.py`; `_face_locks(scope)` e i due builder senza `face_mode` (tolto il volto a testo). 170 prompt identici alla 3.0.6, verificato a runtime. Vedi sezione 2quinquadragesima.
 - **v3.0.6 (28/11/2026):** `Atelier_306.py`; disegni nello stile originale (ART STYLE LOCK). Vedi sezione 2triquadragesima.
 - **v3.0.5 (28/11/2026):** `Atelier_305.py`; SHEER FABRIC LOCK dopo il COLOR LOCK nei tre prompt. Vedi sezione 2duoquadragesima.
@@ -1170,8 +1200,10 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 9. SURPRISE — STORICO E STATO (v3.0.2)
+## 9. SURPRISE — STORICO E STATO (v3.0.4)
 
+- **v3.0.4 (08/12/2026, sera):** `Surprise_304.py`; coppa C nel riepilogo corpo e nel prompt locale. Vedi sezione 2sexquadragesima.
+- **v3.0.3 (29/11/2026):** `Surprise_303.py`; `LOCATION_POOL` da 254 a 181 voci.
 - **v3.0.2 (27/11/2026, sera):** `Surprise_302.py`; prompt con `valeria_face()` (occhiali di riserva a colore casuale). `/pride` non toccato. Vedi sezione 2unquadragesima.
 - **v3.0.1 (27/11/2026):** `Surprise_301.py`; i prompt ereditano corpo/capelli/barba da shared 3.0.1; righe locali "Body" e corpo di `/flag` aggiornate. `/pride` non toccato. Vedi sezione 2quadragesima.
 
