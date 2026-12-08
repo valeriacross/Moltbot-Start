@@ -5,7 +5,7 @@ Progetto di bot Telegram che generano prompt di fotografia editoriale di moda pe
 ## Come lavorare
 
 - Non creare, modificare o generare nulla che non sia stato chiesto esplicitamente.
-- Le modifiche si fanno direttamente su `main`, senza ramo separato né pull request (decisione di Walter, 13/11/2026). Ogni push su `main` può far partire da solo il deploy su Koyeb: ricordalo a Walter quando cambia un file di bot.
+- Le modifiche si fanno direttamente su `main`, senza ramo separato né pull request (decisione di Walter, 13/11/2026). Su Koyeb solo Atelier si aggiorna da solo a ogni push su `main`: i 5 bot stanno in 5 account Koyeb separati e l'app GitHub di Koyeb si collega a un solo account (decisione di Walter, 08/12/2026). Vogue, Filtro, Architect e Surprise si aggiornano con Redeploy manuale: quando cambia un loro file, o `shared300.py` (che vale per tutti), dì a Walter quali servizi ridistribuire. Premere "Install GitHub app" da un altro account Koyeb toglie il collegamento ad Atelier.
 - Niente patch temporanee.
 - A fine lavoro elenca i file modificati e, per ogni bot, la versione prima e dopo.
 
