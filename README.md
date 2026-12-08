@@ -11,7 +11,7 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 | Bot | File | Versione | Koyeb | Chiavi |
 |-----|------|---------|-------|--------|
 | VogueBot | `Vogue_504.py` | 5.0.4 | colossal-giselle/vogue | 2 |
-| ArchitectBot | `Architect_400.py` | 4.0.0 | homely-annabelle/thearchitect | 1 |
+| ArchitectBot | `Architect_400.py` | 4.0.0 | homely-annabelle/architect | 1 |
 | AtelierBot | `Atelier_308.py` | 3.0.8 | flexible-denna/atelier | 5 |
 | FiltroBot | `Filtro_300.py` | 3.0.0 | screeching-jobina/filtro | 1 |
 | SurpriseBot | `Surprise_304.py` | 3.0.4 | near-damara/surprise1 | 1 |

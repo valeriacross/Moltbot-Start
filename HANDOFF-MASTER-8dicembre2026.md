@@ -88,7 +88,7 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 |------|---------|---------------|--------------|-----------|
 | `shared300.py` | **3.0.6** | (comune a tutti) | — | — |
 | `Vogue_504.py` | **5.0.4** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
-| `Architect_400.py` | **4.0.0** | homely-annabelle/thearchitect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Architect_400.py` | **4.0.0** | homely-annabelle/architect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Atelier_308.py` | **3.0.8** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Surprise_304.py` | **3.0.4** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
