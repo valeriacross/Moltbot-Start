@@ -1,6 +1,6 @@
 # Valeria Cross AI — Moltbot
 
-**Ultimo aggiornamento:** 29/11/2026
+**Ultimo aggiornamento:** 08/12/2026
 
 Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valeria Cross.
 
@@ -12,11 +12,11 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 |-----|------|---------|-------|--------|
 | VogueBot | `Vogue_503.py` | 5.0.3 | colossal-giselle/vogue | 2 |
 | ArchitectBot | `Architect_400.py` | 4.0.0 | homely-annabelle/thearchitect | 1 |
-| AtelierBot | `Atelier_306.py` | 3.0.6 | flexible-denna/atelier | 5 |
+| AtelierBot | `Atelier_307.py` | 3.0.7 | flexible-denna/atelier | 5 |
 | FiltroBot | `Filtro_300.py` | 3.0.0 | screeching-jobina/filtro | 1 |
 | SurpriseBot | `Surprise_303.py` | 3.0.3 | surprise1/sorpresa | 1 |
 
-**Shared:** `shared300.py` v3.0.4 · **10 API key totali**
+**Shared:** `shared300.py` v3.0.5 · **10 API key totali**
 
 ---
 
@@ -26,7 +26,7 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 shared300.py         # Libreria condivisa
 Vogue_503.py         # Analisi foto/video → prompt VIDEO Flow (I2V/V2V, no testo)
 Architect_400.py     # Prompt testuale completo di un'immagine — nessun DNA Valeria
-Atelier_306.py       # Outfit analysis → prompt con filtri (filtro persistente)
+Atelier_307.py       # Outfit analysis → prompt con filtri (filtro persistente)
 atelier.py           # Ingresso fisso per Koyeb: avvia il file indicato in BOT_FILE
 vogue.py, architect.py, filtro.py, surprise.py   # Ingressi fissi per Koyeb, uno per bot, come atelier.py
 Filtro_300.py        # 7 categorie + LEGO + Mosaic + Scarabocchio + Director's Cut (12 registi)
@@ -61,10 +61,10 @@ Ogni bot con `on_key_use` mostra `🔑 Key N · call #N` ad ogni chiamata Gemini
 ## Dipendenze
 
 ```
-pyTelegramBotAPI==4.37.0
+pyTelegramBotAPI==4.38.0
 flask==3.1.3
-Pillow>=12.3.0
-google-genai>=2.29.0,<3
+Pillow>=13.0.0,<14
+google-genai>=3.8.0,<4
 openpyxl>=3.1.5
 ```
 
@@ -86,7 +86,7 @@ openpyxl>=3.1.5
 
 ---
 
-## Fix robustezza (20/06/2026 → 23/11/2026)
+## Fix robustezza (20/06/2026 → 08/12/2026)
 
 **Il 23/11 (notte) — tutti i filtri di Atelier con lo stesso corpo di Shooting Editorial (Atelier 3.0.1 → 3.0.2, `Atelier_302.py`).** Walter: Yacht generava un corpo maschile senza le forme di Valeria, mentre Shooting Editorial funziona. Causa nel codice: quattro filtri (Selfie Spiaggia, Spiaggia Editoriale, Yacht, Surf) avevano `body_safe: True` e quindi `VALERIA_BODY_SAFE` (silhouette morbida, senza seno D-cup né fianchi larghi); Shooting Editorial e gli altri cinque filtri usano `VALERIA_BODY_STRONG`. Tolto il flag e il meccanismo `safe` da `build_full_prompt()` e `_face_locks()`. Verificato costruendo il prompt di tutti e 10 i filtri: tutti con "FULL D-CUP BUST". Non provato su Flow. `VALERIA_BODY_SAFE` resta in shared ma non è più usato. Rollback: `Atelier_301.py` da Git.
 
@@ -191,6 +191,10 @@ Dettagli storici in `HANDOFF-MASTER`, sezioni 2bis, 2ter, 2quater, 2quinquies, 2
 **TODO aperto (07/10):** Filtro 2.2.0/2.2.1 (Director's Cut + clausola di integrazione) non ancora ritestato dopo il fix del 06/10 — Walter deve verificare con la stessa foto di riferimento se il soggetto è ora correttamente reintegrato nella scena, su Villeneuve e idealmente su almeno un altro dei 12 registi. shared 2.4.17 (peso 75kg) non ancora verificato visivamente in produzione.
 
 **TODO aperto (09/10):** deploy con `pyTelegramBotAPI==4.37.0` non ancora osservato — Walter deve controllare al primo redeploy su Koyeb che polling, callback inline ed edit dei messaggi funzionino su tutti i bot (refactor interno dichiarato nelle note della 4.37.0); se qualcosa si rompe, primo sospetto è questo bump, rollback `==4.36.0`. Da confermare anche l'upper bound `google-genai<3`.
+
+**L'08/12/2026 — dipendenze aggiornate tutte all'ultima versione (`requirements.txt`).** Su richiesta di Walter: pyTelegramBotAPI 4.37.1 → 4.38.0; google-genai ≥3.6.1 → ≥3.8.0 (bound <4 invariato; la 3.6.1 era in produzione e funzionava, conferma di Walter); Pillow <13 → ≥13.0.0,<14. flask e openpyxl già all'ultima. Release notes di pyTelegramBotAPI 4.38.0 e changelog di google-genai 3.7-3.8 **non letti**. Pillow 13 richiede **Python ≥3.11** sul build di Koyeb, e il repository non fissa la versione di Python: se il build fallisce con "No matching distribution found for Pillow", la causa è questa. Provato offline in un ambiente pulito con Python 3.13 e queste versioni esatte: i 6 file si importano, le funzioni Pillow usate da Filtro funzionano, gli oggetti google-genai si costruiscono. **Non provati:** una chiamata reale a Gemini e l'invio reale a Telegram. Rollback: le righe del 29/11.
+
+**L'08/12/2026 — tolto il volto a testo (shared 3.0.4 → 3.0.5, Atelier 3.0.6 → 3.0.7, `Atelier_307.py`).** Su richiesta di Walter, che non lo usa. Il comando `/volto` era già stato tolto il 13/11 (Atelier 2.8.2); restava il codice dormiente, non raggiungibile da Telegram. Rimossi in shared `valeria_face_text()`, `VALERIA_FACE_TEXT`, `VALERIA_GLASSES_RULE_TEXT`, il ramo `"text"` di `_review_rules()` e il parametro `face_mode` di `build_valeria_identity()`; in Atelier il ramo testo di `_face_locks()` e il parametro `face_mode` dei due builder. `review_and_fix()` tiene `face_mode` ("photo" e "described" per Vogue video). **Verificato a runtime:** 170 prompt di Atelier, le regole di revisione e l'identità identici carattere per carattere a prima. Atelier 3.0.7 gira anche con shared 3.0.4; la 3.0.6 non gira con shared 3.0.5, quindi un rollback di Atelier va fatto insieme a shared. **Non ancora testato in produzione.**
 
 **Il 29/11/2026 — dipendenze (`requirements.txt`).** pyTelegramBotAPI 4.37.0 → 4.37.1; google-genai floor ≥2.29.0 → ≥2.34.0 (bound <3 invariato); flask e openpyxl già aggiornati. Secondo giro su richiesta di Walter: Pillow bloccato a 12.3.x (`<13`); google-genai ≥3.6.1,<4 (salto di major; default API v1 invece di v1beta; provato offline solo l'insieme delle funzioni usate, non una chiamata reale). Non testato su Koyeb: se un deploy si rompe, primo sospetto google-genai, tornare a ≥2.34.0,<3.
 

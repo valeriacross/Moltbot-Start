@@ -1,5 +1,5 @@
 # Dipendenze MoltBot
-# Aggiornato 29/11/2026 (storico dal 12/07/2026) — versioni verificate contro PyPI in questa sessione.
+# Aggiornato 08/12/2026 (storico dal 12/07/2026) — versioni verificate contro PyPI in questa sessione.
 # pyTelegramBotAPI pinnato a 4.34.0 (ultima disponibile) su scelta esplicita di
 # Walter — salto da 4.31.0 (versione precedente, testata) a 4.34.0, NON testato
 # su questo stack. Se un deploy si rompe dopo questo bump, primo sospetto qui:
@@ -93,8 +93,30 @@
 # passa da v1beta a v1 (verificato: api_version = v1) — non so se v1 accetti tutti i
 # modelli e le impostazioni usati. Se un deploy si rompe dopo questo bump, primo
 # sospetto qui: tornare a >=2.34.0,<3.
-pyTelegramBotAPI==4.37.1
+#
+# 08/12/2026 — update generale su richiesta di Walter ("aggiorna tutto").
+# Controllo su PyPI: flask (3.1.3) e openpyxl (3.1.5) già all'ultima versione.
+# pyTelegramBotAPI: 4.37.1 -> 4.38.0. Release notes non trovate né lette.
+# google-genai: floor >=3.6.1 -> >=3.8.0, bound <4 invariato. Changelog 3.7-3.8
+# NON letto. La 3.6.1 era già in produzione e funzionava (conferma di Walter).
+# Pillow: >=12.3.0,<13 -> >=13.0.0,<14. Richiede Python >=3.11 sul build di
+# Koyeb: il repository non fissa la versione di Python (nessun .python-version
+# o runtime.txt), quindi Koyeb usa la sua. Se il build fallisce con "No matching
+# distribution found for Pillow", la causa è questa. Rimozioni della 13 lette
+# (Image._show, get_child_images, ImageCms product_name/product_info): nessuna
+# usata dai bot.
+# Prova offline, Python 3.13 in ambiente pulito con esattamente queste versioni:
+# tutti e 6 i file (shared300 e i 5 bot) si importano senza errori; Pillow 13:
+# Image.new/open/convert/resize (BOX, LANCZOS), ImageDraw (rectangle, line,
+# ellipse, arc), ImageFilter.GaussianBlur, save JPEG e PNG funzionano;
+# google-genai 3.8.0: Client, HttpOptions, Part.from_text/from_bytes,
+# SafetySetting, GenerateContentConfig si costruiscono, api_version = v1.
+# NON provato: una chiamata reale a Gemini (il sandbox non raggiunge l'API) e
+# l'invio reale a Telegram. Se un deploy si rompe dopo questo bump, primo
+# sospetto qui: tornare alla riga del 29/11 (pyTelegramBotAPI==4.37.1,
+# Pillow>=12.3.0,<13, google-genai>=3.6.1,<4).
+pyTelegramBotAPI==4.38.0
 flask==3.1.3
-Pillow>=12.3.0,<13
-google-genai>=3.6.1,<4
+Pillow>=13.0.0,<14
+google-genai>=3.8.0,<4
 openpyxl>=3.1.5

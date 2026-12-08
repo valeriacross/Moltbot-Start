@@ -1,9 +1,19 @@
 """
 shared300.py — Valeria Cross AI · Oggetti comuni a tutti i bot
-Versione: 3.0.4
+Versione: 3.0.5
 
 REGOLA: questo file si aggiorna SEMPRE in-place con lo stesso nome shared300.py.
 Non rinominare mai in shared301.py o simili — tutti i bot importano da shared300.
+CHANGELOG 3.0.5 (08/12/2026): tolto il volto a testo, su richiesta di Walter (non lo usa).
+  - Rimossi valeria_face_text(), VALERIA_FACE_TEXT e VALERIA_GLASSES_RULE_TEXT (usata solo dal volto a
+    testo), il ramo face_mode="text" di _review_rules() e il parametro face_mode di
+    build_valeria_identity(), che usa sempre valeria_face(). review_and_fix() tiene face_mode con
+    "photo" (default) e "described" (Vogue video). Il comando /volto era già stato tolto da Atelier
+    il 13/11 (2.8.2): questo era codice dormiente, non raggiungibile da Telegram.
+  - Verificato a runtime: 170 prompt di Atelier (ogni filtro e variante, singola/mosaico, Shooting
+    Editorial, 5 outfit di prova), le regole di review_and_fix() in modalità photo e described e
+    build_valeria_identity() safe/non-safe sono identici carattere per carattere alla 3.0.4.
+    Rollback: shared300.py dal commit precedente su Git.
 CHANGELOG 3.0.4 (28/11/2026): DISEGNI — stile originale mantenuto, su richiesta di Walter (Atelier e Vogue).
   - analyze_scene(img, client, detect_style=False): con detect_style=True l'analisi aggiunge il campo
     ART STYLE (ART_STYLE_SECTION): "PHOTOGRAPH" oppure "DRAWING | nome breve | descrizione" per cartoon,
@@ -735,8 +745,8 @@ __all__ = [
     'VALERIA_FACE', 'VALERIA_BODY_STRONG', 'VALERIA_BODY_SAFE',
     'VALERIA_WATERMARK', 'VALERIA_TEXTURE_LOCK', 'VALERIA_MULTI_SUBJECT_LOCK',
     'VALERIA_DNA', 'EDITORIAL_WRAPPER',
-    'VALERIA_FACE_TEXT', 'VALERIA_HAIR_TEXT', 'VALERIA_GLASSES_TEXT',
-    'VALERIA_BEARD_TEXT', 'VALERIA_GLASSES_COLORS', 'glasses_text', 'valeria_face', 'valeria_face_text',
+    'VALERIA_HAIR_TEXT', 'VALERIA_GLASSES_TEXT',
+    'VALERIA_BEARD_TEXT', 'VALERIA_GLASSES_COLORS', 'glasses_text', 'valeria_face',
     'build_valeria_identity', 'generate_caption', 'generate_mini_caption', 'generate_mini_prompt',
     'review_and_fix', 'multi_subject_clause', 'has_multiple_figures',
     'body_art_clause', 'BODY_ART_EXCEPTION_TEXT',
@@ -772,9 +782,9 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.4"
-SHARED_VERSION = "3.0.4"   # aggiornare ad ogni modifica
-SHARED_DATE    = "28/11/2026"  # aggiornare ad ogni modifica
+VERSION = "3.0.5"
+SHARED_VERSION = "3.0.5"   # aggiornare ad ogni modifica
+SHARED_DATE    = "08/12/2026"  # aggiornare ad ogni modifica
 
 logger.info(f"📦 shared300.py v{VERSION} ({SHARED_DATE}) caricato — MODEL={MODEL} fallback={MODEL_FALLBACKS}")
 
@@ -806,7 +816,7 @@ def is_allowed(uid: int) -> bool:
 # ============================================================
 
 # Capelli, barba e occhiali descritti a parole: UNA sola fonte (3.0.1), usata da VALERIA_FACE,
-# VALERIA_FACE_TEXT, dalle regole di review_and_fix(), da Vogue video e dai blocchi di Atelier.
+# dalle regole di review_and_fix(), da Vogue video e dai blocchi di Atelier.
 VALERIA_HAIR_TEXT = (
     "silver-grey hair combed back from a high receding hairline, thinner at the front and longer at the "
     "back, reaching the nape, natural slightly tousled texture"
@@ -827,11 +837,6 @@ def glasses_text(color=None):
 
 
 VALERIA_GLASSES_TEXT = glasses_text("blue")   # compatibilità: colore fisso blu
-# Nelle regole di review_and_fix() il colore non è fisso: si lascia quello già scritto nel prompt.
-VALERIA_GLASSES_RULE_TEXT = (
-    "round panto-style glasses with a medium-thick translucent acetate frame (blue, green or red: keep "
-    "the colour already written in the prompt), always worn"
-)
 
 
 def _cap(t):
@@ -859,32 +864,6 @@ def valeria_face(color=None):
 
 VALERIA_FACE = valeria_face("blue")   # compatibilità: colore fisso blu; i bot usano valeria_face()
 
-# FACE TEXT MODE — introdotta in 2.4.18 (vedi changelog). Alternativa a
-# VALERIA_FACE per quando in Flow NON si allega la foto reale del volto:
-# descrive il volto per intero, senza rimandi a una foto allegata.
-# Interamente in positivo (coerente con l'audit 2.4.0). Il default dei bot
-# resta VALERIA_FACE (face_mode="photo"); questa si attiva solo su richiesta
-# esplicita dell'utente (Atelier: /volto testo). HAIR e GLASSES sono costanti
-# separate perché servono anche a review_and_fix() e ai blocchi HAIR LOCK /
-# IDENTITY LOCK locali di Atelier — un'unica fonte, mai copiate a mano.
-def valeria_face_text(color=None):
-    """Volto descritto a parole. color: colore degli occhiali (a caso se None)."""
-    return (
-        "**\u26a0\ufe0f FACE IDENTITY \u2014 ABSOLUTE PRIORITY:** The face is described completely below and is "
-        "reproduced exactly as written, identically in every image.\n"
-        "Mature male face of about 60, oval with average fullness, a tall wide forehead with moderate horizontal "
-        "lines, hairline receding at the temples. Warm dark-brown eyes with slightly hooded lids and light crow's "
-        "feet; light grey eyebrows of moderate thickness. Medium nose with a rounded tip, in proportion to the face. "
-        "Ruddy, rosy complexion with light freckling, natural skin texture. "
-        + VALERIA_BEARD_TEXT[:1].upper() + VALERIA_BEARD_TEXT[1:] + ". "
-        + VALERIA_HAIR_TEXT[:1].upper() + VALERIA_HAIR_TEXT[1:] + ". "
-        + _cap(glasses_text(color)) + ". "
-        "Soft expression lines around the eyes and mouth.\n"
-        "**Rendering:** Subsurface Scattering, Global Illumination, Ambient Occlusion, Fresnel Effect. "
-        "8K, cinematic, 85mm, f/2.8, ISO 200.\n\n"
-    )
-
-VALERIA_FACE_TEXT = valeria_face_text("blue")   # compatibilità: colore fisso blu; i bot usano valeria_face_text()
 
 # 3.0.1 — corpo magro e sodo (180 cm, 75 kg reali): descrizione unica, in positivo, usata dai due
 # blocchi corpo qui sotto. Niente muscolatura vistosa.
@@ -1190,13 +1169,12 @@ EDITORIAL_WRAPPER = (
 )
 
 
-def build_valeria_identity(safe: bool = False, face_mode: str = "photo") -> str:
+def build_valeria_identity(safe: bool = False) -> str:
     """Assembla FACE + BODY (strong o safe) + TEXTURE LOCK — usato da Atelier nei prompt.
-    face_mode="photo" (default): VALERIA_FACE, che rimanda alla foto reale allegata in Flow.
-    face_mode="text": VALERIA_FACE_TEXT, volto descritto per intero (2.4.18)."""
+    Il volto è sempre valeria_face(), che rimanda alla foto reale allegata in Flow."""
     body = VALERIA_BODY_SAFE if safe else VALERIA_BODY_STRONG
     color = random.choice(VALERIA_GLASSES_COLORS)     # 3.0.2 — un colore per prompt
-    face = valeria_face_text(color) if face_mode == "text" else valeria_face(color)
+    face = valeria_face(color)
     return face + body + VALERIA_TEXTURE_LOCK
 
 # ============================================================
@@ -1447,28 +1425,9 @@ def _review_result_problem(original: str, reviewed: str):
 
 def _review_rules(face_mode: str = "photo"):
     """Regole 1 (capelli), 2 (occhiali) e 4 (subject bleed) di review_and_fix().
-    face_mode="photo": testo identico alla 2.4.17. face_mode="text" (2.4.18): usano
-    VALERIA_HAIR_TEXT / VALERIA_GLASSES_TEXT, senza rimandi a una foto allegata."""
-    if face_mode == "text":
-        r1 = (
-            f"1. HAIR: Valeria Cross has {VALERIA_HAIR_TEXT}. "
-            "Remove or replace ANY mention of: long hair, brown hair, dark hair, black hair, curly hair, "
-            "flowing hair, loose waves, wet long hair, hair falling on shoulders, "
-            "hair spread around head, hair fanned out, dark flowing locks, wavy dark hair, hair against background. "
-            f"Replace with: {VALERIA_HAIR_TEXT}.\n\n"
-        )
-        r2 = (
-            f"2. GLASSES MANDATORY: Valeria Cross ALWAYS wears {VALERIA_GLASSES_RULE_TEXT}. "
-            "If the prompt does NOT mention glasses or eyeglasses, ADD this phrase in the "
-            f"Facial identity section: '{VALERIA_GLASSES_RULE_TEXT}'. "
-            "Also ensure 'no glasses' does NOT appear anywhere in the prompt.\n\n"
-        )
-        r4 = (
-            "4. SUBJECT BLEED: Remove any physical description belonging to the original reference subject. "
-            "Valeria Cross DNA: Male face 60yo, neatly trimmed grey beard, "
-            f"{VALERIA_GLASSES_RULE_TEXT}, {VALERIA_HAIR_TEXT}, slim toned hourglass body, smooth skin.\n\n"
-        )
-    elif face_mode == "described":
+    face_mode="photo" (default): rimando alla foto allegata. face_mode="described" (2.4.20):
+    rimando all'identità già scritta nel prompt (Vogue video)."""
+    if face_mode == "described":
         # 2.4.20 — per prompt il cui volto è GIÀ descritto per intero nel blocco di
         # identità (es. Vogue video). Nessun rimando a foto allegate e nessun testo di
         # DNA imposto qui: Gemini mantiene quello che il prompt stesso dice.
@@ -1514,8 +1473,7 @@ def review_and_fix(prompt: str, client: 'GeminiClient', face_mode: str = "photo"
     Revisione e correzione contraddizioni nel prompt generato.
     Corregge capelli, occhiali, body hair, watermark, subject bleed.
     In caso di errore ritorna il prompt originale invariato.
-    face_mode="photo" (default, comportamento storico) o "text" (2.4.18: le regole
-    1/2/4 usano il volto descritto a parole invece del rimando alla foto allegata)
+    face_mode="photo" (default, comportamento storico)
     o "described" (2.4.20: le regole 1/2/4 rimandano all'identità già scritta nel
     prompt, senza imporre un testo di DNA — usato da Vogue per il prompt video).
     """

@@ -1,5 +1,5 @@
 # HANDOFF MASTER — Valeria Cross AI · Moltbot
-**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise)
+**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo)
 **Da:** Walter Caponi
 **Per:** prossima sessione Claude
 
@@ -44,7 +44,9 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 ---
 
-## 2. STATO FILE ATTUALE (27/11/2026)
+## 2. STATO FILE ATTUALE (08/12/2026)
+
+**Nota (08/12/2026):** dipendenze tutte all'ultima versione (pyTelegramBotAPI 4.38.0, Pillow ≥13.0.0,<14, google-genai ≥3.8.0,<4) e volto a testo tolto dal codice (shared 3.0.5, Atelier 3.0.7, `Atelier_307.py`); lanciatore `atelier.py` aggiornato. Vedi sezione 2quinquadragesima. Il file HANDOFF è stato rinominato `HANDOFF-MASTER-29novembre2026.md` → `HANDOFF-MASTER-8dicembre2026.md`.
 
 **Nota (27/11/2026, sera):** volto reale a confronto con Flow — shared 3.0.2, Vogue 5.0.2 (`Vogue_502.py`), Atelier 3.0.4 (`Atelier_304.py`), Surprise 3.0.2 (`Surprise_302.py`); lanciatori aggiornati. Vedi sezione 2unquadragesima.
 
@@ -82,10 +84,10 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 | File | Versione | Koyeb service | Run command | Chiavi API |
 |------|---------|---------------|--------------|-----------|
-| `shared300.py` | **3.0.4** | (comune a tutti) | — | — |
+| `shared300.py` | **3.0.5** | (comune a tutti) | — | — |
 | `Vogue_503.py` | **5.0.3** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
 | `Architect_400.py` | **4.0.0** | homely-annabelle/thearchitect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Atelier_306.py` | **3.0.6** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
+| `Atelier_307.py` | **3.0.7** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Surprise_303.py` | **3.0.3** | surprise1/sorpresa | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
@@ -96,6 +98,25 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota versioning (corretta il 10/07):** il numero nel nome file **corrisponde sempre esattamente** alla VERSION interna, senza punti (es. `2.0.4` → `Atelier_204.py`, `3.0.2` → `Architect_302.py`) — non è un contatore progressivo indipendente. Su un salto di versione non incrementale (es. `2.0.6` → `3.0.0`), il nome file deve riflettere il nuovo numero di versione per intero, non "il prossimo della sequenza". Vedi sezione 2duodecies per il dettaglio dell'errore fatto e corretto in questa data.
 
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
+
+---
+
+## 2quinquadragesima. SESSIONE 08/12/2026 — DIPENDENZE ALL'ULTIMA VERSIONE E VOLTO A TESTO TOLTO (SHARED 3.0.5, ATELIER 3.0.7)
+
+*Contesto.* Google ha presentato Nano Banana 3 (08/12/2026), disponibile anche in Flow. Walter ha chiesto se i bot vanno aggiornati. Risposta: nessuna modifica obbligatoria — i bot non chiamano il modello di immagini, scrivono il testo dei prompt che Walter incolla in Flow; la Gemini API serve solo per testo (`MODEL` = gemini-3.8-flash: analisi, caption, revisione). Eventuali cambi ai prompt (blocchi volto, rinforzi sul corpo, colore occhiali via hex) vanno decisi solo dopo prove in Flow con Nano Banana 3. Walter riferisce ~80% di somiglianza anche senza foto del volto, con un prompt normale dei bot (non usa mai il volto a testo).
+
+*Richieste di Walter.* (1) Togliere `/volto testo` dai bot. (2) Aggiornare tutte le dipendenze all'ultima versione, Pillow compreso. Ha confermato che google-genai 3.6.1 (29/11) era in produzione e funzionava.
+
+*Cosa è cambiato.*
+- **`requirements.txt`:** pyTelegramBotAPI 4.37.1 → **4.38.0**; google-genai ≥3.6.1 → **≥3.8.0**,<4; Pillow <13 → **≥13.0.0,<14**. flask 3.1.3 e openpyxl 3.1.5 già all'ultima. Release notes di pyTelegramBotAPI 4.38.0 e changelog di google-genai 3.7-3.8 **non letti**. Rimozioni di Pillow 13 lette: nessuna usata dai bot. **Rischio:** Pillow 13 richiede Python ≥3.11 e il repository non fissa la versione di Python (nessun `.python-version` né `runtime.txt`).
+- **shared 3.0.5:** il comando `/volto` era già stato tolto il 13/11 (Atelier 2.8.2); restava codice dormiente. Rimossi `valeria_face_text()`, `VALERIA_FACE_TEXT`, `VALERIA_GLASSES_RULE_TEXT` (usata solo dal ramo testo), il ramo `"text"` di `_review_rules()` e il parametro `face_mode` di `build_valeria_identity()`. `review_and_fix()` tiene `face_mode` con `"photo"` (default) e `"described"` (Vogue video). Restano `VALERIA_HAIR_TEXT`, `VALERIA_BEARD_TEXT`, `VALERIA_GLASSES_TEXT`, `glasses_text()` (usati altrove).
+- **Atelier 3.0.7** (`Atelier_307.py`, `atelier.py` aggiornato): `_face_locks(scope)` senza `face_mode` né ramo testo; `build_full_prompt()` e `build_shooting_prompt()` senza `face_mode`.
+
+*Verificato offline* (Python 3.13, ambiente pulito con le versioni esatte di `requirements.txt`): i 6 file si importano; Pillow 13 con le funzioni usate da Filtro (new/open/convert/resize BOX e LANCZOS, ImageDraw rectangle/line/ellipse/arc, GaussianBlur, save JPEG e PNG); oggetti google-genai 3.8.0 costruiti (api_version v1). 170 prompt di Atelier (ogni filtro e variante, singola/mosaico, Shooting Editorial, 5 outfit di prova), regole di `review_and_fix()` photo/described e `build_valeria_identity()` safe/non-safe **identici carattere per carattere** prima e dopo. pyflakes pulito su shared e Atelier. **Non provati:** chiamata reale a Gemini (il sandbox non raggiunge l'API), invio reale a Telegram, build su Koyeb.
+
+*Rollback.* Dipendenze: righe del 29/11 in `requirements.txt`. Codice: Atelier 3.0.7 gira anche con shared 3.0.4; Atelier 3.0.6 **non** gira con shared 3.0.5 (passa `face_mode`), quindi un rollback di Atelier va fatto insieme a shared.
+
+*Da fare per Walter.* Al primo build su Koyeb controllare nel log la versione di Python e che Pillow 13 si installi. Aggiornare a mano la cella REQUIREMENTS del foglio BOT nell'Excel. **Non ancora testato in produzione.**
 
 ---
 
@@ -975,8 +996,10 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 4. SHARED300.PY (ex C_SHARED100.PY) — STORICO COMPLETO FIX (v2.3.0 → v3.0.3)
+## 4. SHARED300.PY (ex C_SHARED100.PY) — STORICO COMPLETO FIX (v2.3.0 → v3.0.5)
 
+- **v3.0.5 (08/12/2026):** tolto il volto a testo (codice dormiente dal 13/11): via `valeria_face_text()`, `VALERIA_FACE_TEXT`, `VALERIA_GLASSES_RULE_TEXT`, ramo `"text"` di `_review_rules()`, `face_mode` di `build_valeria_identity()`. Prompt identici, verificato a runtime. Vedi sezione 2quinquadragesima.
+- **v3.0.4 (28/11/2026):** disegni nello stile originale (`analyze_scene(detect_style=True)`, ART STYLE LOCK, `apply_art_style()`). Vedi sezione 2triquadragesima.
 - **v3.0.3 (28/11/2026):** SHEER FABRIC LOCK (`sheer_fabric_clause()`), analisi OUTFIT con trasparenza e colore della base; regola 7 di `review_and_fix()`. Vedi sezione 2duoquadragesima.
 - **v3.0.2 (27/11/2026, sera):** `glasses_text()` con colore a caso fra blu, verde e rosso; `valeria_face()` e `valeria_face_text()` al posto delle costanti (che restano, blu fisso); barba "neatly trimmed natural beard", capelli fino alla nuca, sopracciglia grigio chiaro; regole di `review_and_fix()` senza colore fisso. Vedi sezione 2unquadragesima.
 - **v3.0.1 (27/11/2026):** corpo tonico (`VALERIA_BODY_TONE` in `VALERIA_BODY_STRONG` e `VALERIA_BODY_SAFE`, parole "full/soft/wide" sostituite), costanti uniche `VALERIA_HAIR_TEXT`, `VALERIA_BEARD_TEXT`, `VALERIA_GLASSES_TEXT` (occhiali blu sottili), regole di `review_and_fix()` allineate, controlli della revisione aggiornati (barba video "bushy silver-white beard", blocco "SLIM, FIRM AND FIT BODY"). Vedi sezione 2quadragesima. Non ancora testato in produzione.
@@ -1082,8 +1105,10 @@ Su richiesta esplicita di Walter ("analizzare tutti i codici per trovare bug ed 
 
 ---
 
-## 7. ATELIER — STORICO E STATO (v3.0.5)
+## 7. ATELIER — STORICO E STATO (v3.0.7)
 
+- **v3.0.7 (08/12/2026):** `Atelier_307.py`; `_face_locks(scope)` e i due builder senza `face_mode` (tolto il volto a testo). 170 prompt identici alla 3.0.6, verificato a runtime. Vedi sezione 2quinquadragesima.
+- **v3.0.6 (28/11/2026):** `Atelier_306.py`; disegni nello stile originale (ART STYLE LOCK). Vedi sezione 2triquadragesima.
 - **v3.0.5 (28/11/2026):** `Atelier_305.py`; SHEER FABRIC LOCK dopo il COLOR LOCK nei tre prompt. Vedi sezione 2duoquadragesima.
 - **v3.0.4 (27/11/2026, sera):** `Atelier_304.py`; occhiali di riserva a colore casuale nel volto in modalità foto, "neatly trimmed grey beard" nei blocchi locali. Vedi sezione 2unquadragesima.
 - **v3.0.3 (27/11/2026):** `Atelier_303.py`; `_face_locks()` con corpo "slim, firm, toned build", HAIR LOCK da `VALERIA_HAIR_TEXT` anche in modalità foto, barba silver-white, scene "Letto" con costruzione snella e tonica. Vedi sezione 2quadragesima.

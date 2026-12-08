@@ -344,8 +344,14 @@ logger = logging.getLogger(__name__)
 # COLOR LOCK e apply_art_style() sostituisce le parole di realismo prima e dopo review_and_fix().
 # Il bot avvisa con "🎨 Rilevato disegno". Con una foto il prompt è identico alla 3.0.5.
 # Rollback: Atelier_305.py da Git.
-VERSION = "3.0.6"
-VERSION_DATE = "28/11/2026"
+# CHANGELOG 3.0.7 (08/12/2026): tolto il volto a testo, su richiesta di Walter (shared 3.0.5).
+# _face_locks(scope) non ha più il parametro face_mode né il ramo "text"; build_full_prompt() e
+# build_shooting_prompt() non hanno più face_mode. Era codice dormiente dalla 2.8.2 (13/11, /volto
+# rimosso). 170 prompt identici alla 3.0.6, verificato a runtime. Gira con shared 3.0.4 e 3.0.5.
+# Rollback: Atelier_306.py da Git, ma solo insieme a shared 3.0.4 (la 3.0.6 passa face_mode, che
+# shared 3.0.5 non accetta più).
+VERSION = "3.0.7"
+VERSION_DATE = "08/12/2026"
 TOKEN   = os.environ.get("TELEGRAM_TOKEN_CLOSET")
 
 # GeminiClient da C_shared100 v2.2.0 — gestisce nativamente la rotation
@@ -752,12 +758,11 @@ _MOSAIC_BLOCK = (
     "Background, lighting and outfit MUST remain identical across all 4 shots.\n\n"
 )
 
-def _face_locks(face_mode: str = "photo", scope: str = "single") -> str:
+def _face_locks(scope: str = "single") -> str:
     """IDENTITY LOCK + HAIR LOCK locali, un'unica fonte per i tre punti di assemblaggio
     (build_full_prompt, build_shooting_prompt single e mosaic) — introdotta in 2.8.0.
     scope="single": filtro e scatto singolo. scope="mosaic": mosaico a 4 scatti.
-    face_mode="photo": testo storico identico alla 2.7.2 (rimando alla foto allegata).
-    face_mode="text": volto descritto in shared (VALERIA_FACE_TEXT), capelli da VALERIA_HAIR_TEXT."""
+    Il volto rimanda sempre alla foto allegata (3.0.7: tolto il ramo del volto a testo)."""
     mosaic = scope == "mosaic"
     shape = "the feminine hourglass silhouette, full bust and slim, firm, toned build described above"
     body = (
@@ -766,22 +771,6 @@ def _face_locks(face_mode: str = "photo", scope: str = "single") -> str:
         + (", identically in all 4 shots" if mosaic else "")
         + ".\n\n"
     )
-    if face_mode == "text":
-        identity = (
-            "**\u26a0\ufe0f IDENTITY LOCK \u2014 ABSOLUTE PRIORITY:** The face stays mature, around 60 years old, with the "
-            "neatly trimmed grey beard and the round glasses always present, exactly as described in the "
-            "face identity above, identical to the described identity with zero drift"
-            + (", in EVERY shot" if mosaic else "")
-            + ". " + body
-        )
-        hair = (
-            "**\u26a0\ufe0f HAIR LOCK \u2014 ABSOLUTE PRIORITY:** The hairstyle is exactly: " + VALERIA_HAIR_TEXT
-            + (", in EVERY shot" if mosaic else "")
-            + ". This exact length, color and style stays fully present and unchanged"
-            + (", identically across all 4 shots" if mosaic else "")
-            + ".\n\n"
-        )
-        return identity + hair
     identity = (
         "**\u26a0\ufe0f IDENTITY LOCK \u2014 ABSOLUTE PRIORITY:** The face stays mature, around 60 years old, with the "
         "neatly trimmed grey beard and eyeglasses always present, exactly as shown in the attached reference photo, "
@@ -798,10 +787,10 @@ def _face_locks(face_mode: str = "photo", scope: str = "single") -> str:
     )
     return identity + hair
 
-def build_full_prompt(filter_key, outfit_description, scene_override=None, mode="single", face_mode="photo"):
+def build_full_prompt(filter_key, outfit_description, scene_override=None, mode="single"):
     """Assembla il prompt completo: editorial wrapper + identita Valeria + scena filtro + outfit."""
     scene = scene_override if scene_override else FILTERS[filter_key]["scene"]
-    identity = build_valeria_identity(safe=False, face_mode=face_mode)
+    identity = build_valeria_identity(safe=False)
     mosaic = _MOSAIC_BLOCK if mode == "mosaic" else ""
     return (
         f"{EDITORIAL_WRAPPER}\n"
@@ -822,7 +811,7 @@ def build_full_prompt(filter_key, outfit_description, scene_override=None, mode=
         f"richness of detail as the reference.\n\n"
         f"{body_art_clause(outfit_description)}"
         f"{multi_subject_clause(outfit_description)}"
-        f"{_face_locks(face_mode, 'mosaic' if mode == 'mosaic' else 'single')}"
+        f"{_face_locks('mosaic' if mode == 'mosaic' else 'single')}"
         f"**Technical:** 8K, cinematic, photorealistic.\n"
     )
 
@@ -832,11 +821,11 @@ def _finalize(prompt, outfit_desc):
     return apply_art_style(review_and_fix(apply_art_style(prompt, outfit_desc), gemini), outfit_desc)
 
 # --- SHOOTING EDITORIAL PROMPT ---
-def build_shooting_prompt(outfit_desc, mode="mosaic", face_mode="photo"):
+def build_shooting_prompt(outfit_desc, mode="mosaic"):
     """Costruisce il prompt per Flow.
     mode='mosaic' → 4 scatti distinti in una sola istanza (comportamento originale).
     mode='single' → 1 scatto singolo, ottimizzato per istanze multiple indipendenti."""
-    identity = build_valeria_identity(safe=False, face_mode=face_mode)
+    identity = build_valeria_identity(safe=False)
     if mode == "single":
         prompt = (
             f"{EDITORIAL_WRAPPER}\n"
@@ -865,7 +854,7 @@ def build_shooting_prompt(outfit_desc, mode="mosaic", face_mode="photo"):
             f"richness of detail as the reference.\n\n"
             f"{body_art_clause(outfit_desc)}"
             f"{multi_subject_clause(outfit_desc)}"
-            f"{_face_locks(face_mode, 'single')}"
+            f"{_face_locks('single')}"
             f"**⚠️ CRITICAL — BACKGROUND LOCK:** The exact location and background described above appears "
             f"precisely, as the setting of the whole scene — same quantity, density and placement of every "
             f"object, prop and architectural element listed, not simplified or reduced in number.\n\n"
@@ -916,7 +905,7 @@ def build_shooting_prompt(outfit_desc, mode="mosaic", face_mode="photo"):
             f"in every shot, with the same richness of detail as the reference.\n\n"
             f"{body_art_clause(outfit_desc)}"
             f"{multi_subject_clause(outfit_desc)}"
-            f"{_face_locks(face_mode, 'mosaic')}"
+            f"{_face_locks('mosaic')}"
             f"**⚠️ CRITICAL — BACKGROUND LOCK:** The exact location and background described above appears "
             f"precisely, identically in ALL 4 shots, as the setting of the whole scene — same quantity, "
             f"density and placement of every object, prop and architectural element listed, not simplified "
