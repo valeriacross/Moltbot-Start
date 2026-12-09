@@ -114,8 +114,13 @@ from shared300 import valeria_face, VALERIA_BODY_STRONG, VALERIA_WATERMARK
 # CHANGELOG 3.0.4 (08/12/2026): coppa C, su richiesta di Walter (vedi shared 3.0.6). Il riepilogo del
 # corpo dice "C-cup bust" e il prompt locale "natural C-cup bust" al posto di "D-cup bust". Nessun'altra
 # modifica. Rollback: Surprise_303.py da Git.
-VERSION = "3.0.4"
-VERSION_DATE = "08/12/2026"
+# CHANGELOG 3.0.5 (09/12/2026): corpo di nuovo femminile, su richiesta di Walter (vedi shared 3.0.7). Corpo
+# del mosaico /flag: "natural rounded C-cup bust", "wide rounded hips" e "Slim, firm feminine figure
+# with a smooth, flat, firm stomach and soft feminine contours" al posto di "Slim, firm, toned figure
+# with a flat firm abdomen". /pride non toccato. Gira con shared 3.0.6 e 3.0.7. Rollback:
+# Surprise_304.py da Git.
+VERSION = "3.0.5"
+VERSION_DATE = "09/12/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -1769,8 +1774,8 @@ def _build_flag_prompt() -> str:
         "---\n\n"
         "**FACE:** Use the attached reference image — ZERO identity drift across all 6 panels.\n\n"
         "**BODY — HELD EXACTLY AS DESCRIBED:**\n"
-        "Feminine hourglass. Height 180 cm, natural C-cup bust, defined narrow waist, shapely hips. "
-        "Slim, firm, toned figure with a flat firm abdomen. "
+        "Feminine hourglass. Height 180 cm, natural rounded C-cup bust, defined narrow waist, wide rounded hips. "
+        "Slim, firm feminine figure with a smooth, flat, firm stomach and soft feminine contours. "
         "Completely smooth, hairless skin throughout. Long slim legs.\n\n"
         "---\n\n"
         "**PANEL TEMPLATE:**\n"

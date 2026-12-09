@@ -1,9 +1,24 @@
 """
 shared300.py — Valeria Cross AI · Oggetti comuni a tutti i bot
-Versione: 3.0.6
+Versione: 3.0.7
 
 REGOLA: questo file si aggiorna SEMPRE in-place con lo stesso nome shared300.py.
 Non rinominare mai in shared301.py o simili — tutti i bot importano da shared300.
+CHANGELOG 3.0.7 (09/12/2026): corpo di nuovo femminile, su richiesta di Walter. Dall'08/12 Flow
+  (Nano Banana 2.1) rendeva un torso maschile (piatto, con addominali) in ogni scena. Prove su Flow
+  del 09/12: con capelli/barba, stile o progetto del 24/11 il corpo restava maschile; cambiava
+  togliendo il blocco "SLIM, FIRM AND FIT BODY" (lean, toned shoulders, taut abdomen: fisico
+  atletico maschile) e rimettendo il BUST VOLUME.
+  - VALERIA_BODY_TONE riscritta con parole femminili: "SLIM, FIRM FEMININE BODY" (pancia piatta,
+    liscia e soda con contorni morbidi, spalle morbide, braccia e gambe snelle). Resta lo scopo del
+    3.0.1: niente pancia flaccida.
+  - VALERIA_BODY_STRONG: "Natural rounded C-cup bust, clearly visible under clothing" (tolto
+    "proportionate to the frame"), "wide rounded hips, shapely thighs"; torna "BUST VOLUME —
+    ALWAYS VISIBLE" in versione coppa C dopo COEXISTENCE.
+  - VALERIA_BODY_SAFE: "fit toned figure" diventa "slim, firm feminine figure".
+  - Revisione: il controllo "corpo sodo" cerca "SLIM, FIRM FEMININE BODY".
+  Rollback: shared300.py del commit eb41549 da Git (Atelier 3.0.9 e Surprise 3.0.5 girano anche
+  con la 3.0.6).
 CHANGELOG 3.0.6 (08/12/2026): coppa C e statue/opere, su richiesta di Walter.
   - VALERIA_BODY_STRONG: "FULL D-CUP BUST — prominent, natural, clearly visible" diventa "Natural
     C-cup bust, proportionate to the frame, visible under clothing". Tolto il blocco "BUST VOLUME —
@@ -797,9 +812,9 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.6"
-SHARED_VERSION = "3.0.6"   # aggiornare ad ogni modifica
-SHARED_DATE    = "08/12/2026"  # aggiornare ad ogni modifica
+VERSION = "3.0.7"
+SHARED_VERSION = "3.0.7"   # aggiornare ad ogni modifica
+SHARED_DATE    = "09/12/2026"  # aggiornare ad ogni modifica
 
 logger.info(f"📦 shared300.py v{VERSION} ({SHARED_DATE}) caricato — MODEL={MODEL} fallback={MODEL_FALLBACKS}")
 
@@ -882,29 +897,34 @@ VALERIA_FACE = valeria_face("blue")   # compatibilità: colore fisso blu; i bot 
 
 # 3.0.1 — corpo magro e sodo (180 cm, 75 kg reali): descrizione unica, in positivo, usata dai due
 # blocchi corpo qui sotto. Niente muscolatura vistosa.
+# 3.0.7 — riscritta con parole femminili: "lean, toned, taut, toned shoulders" rendevano un torso maschile.
 VALERIA_BODY_TONE = (
-    "**SLIM, FIRM AND FIT BODY:** a lean, toned figure with a flat, firm, taut abdomen, a clearly defined "
-    "waist, toned shoulders, slender toned arms and slim toned legs, tight firm skin throughout — a fit, "
-    "slim physique that stays slim and firm in every pose and angle.\n"
+    "**SLIM, FIRM FEMININE BODY:** a slim, firm feminine figure: a smooth, flat, firm stomach with soft "
+    "feminine contours, a clearly defined waist, soft rounded shoulders, slender smooth arms and slim "
+    "shapely legs, smooth firm skin throughout — a slim feminine physique, firm yet softly curved, in "
+    "every pose and angle.\n"
 )
 
 VALERIA_BODY_STRONG = (
     "**MANDATORY BODY — FEMININE SILHOUETTE, HELD EXACTLY AS DESCRIBED:**\n"
-    "**Feminine hourglass proportions, 180cm, 75kg. Natural C-cup bust, proportionate to the frame, "
-    "visible under clothing. Defined narrow waist, shapely rounded hips, toned shapely thighs.**\n"
+    "**Feminine hourglass proportions, 180cm, 75kg. Natural rounded C-cup bust, clearly visible under "
+    "clothing. Defined narrow waist, wide rounded hips, shapely thighs.**\n"
     + VALERIA_BODY_TONE +
     "Completely smooth, hairless skin on the torso, arms and legs. "
     "Smooth porcelain skin. PHOTOGRAPHIC UNITY: skin tone, warmth and texture perfectly continuous "
     "from face → neck → shoulders → chest → arms.\n"
     "**⚠️ COEXISTENCE — CRITICAL:** The silver-grey beard on the face and the feminine body coexist "
     "together in the same image, exactly as described — the beard stays exactly as specified above, "
-    "the body stays exactly as specified here, both simultaneously, unchanged.\n\n"
+    "the body stays exactly as specified here, both simultaneously, unchanged.\n"
+    "**⚠️ BUST VOLUME — ALWAYS VISIBLE:** The natural C-cup bust stays fully three-dimensional, rounded "
+    "and clearly visible in every image, under any clothing, framing or pose — never flattened, minimized "
+    "or omitted, identically whether the skin is bare or covered.\n\n"
 )
 
 VALERIA_BODY_SAFE = (
     "**MANDATORY BODY — FEMININE SILHOUETTE, HELD EXACTLY AS DESCRIBED:**\n"
     "**Feminine hourglass silhouette, 180cm, 75kg. Shapely feminine proportions — defined narrow waist, "
-    "shapely rounded hips, fit toned figure.**\n"
+    "shapely rounded hips, slim, firm feminine figure.**\n"
     + VALERIA_BODY_TONE +
     "Completely smooth, hairless skin on the torso, arms and legs. "
     "Smooth porcelain skin. PHOTOGRAPHIC UNITY: skin tone, warmth and texture perfectly continuous "
@@ -1418,7 +1438,7 @@ _REVIEW_REQUIRED = (
     ("clip video", r"single short video clip"),
     ("ripresa unica", r"single continuous shot"),
     ("barba video", r"(?i)neatly trimmed natural beard"),     # 3.0.2 (3.0.1: bushy silver-white beard)
-    ("corpo sodo", r"SLIM, FIRM AND FIT BODY"),               # 3.0.1
+    ("corpo sodo", r"SLIM, FIRM FEMININE BODY"),              # 3.0.7 (3.0.1: AND FIT)
     ("EYEGLASSES MANDATORY", r"EYEGLASSES\s*[\u2014\u2013-]+\s*MANDATORY"),
     ("movimento riprodotto", r"Reproduce the exact movement"),
     ("movimento inventato", r"Invent a natural, cinematic movement"),

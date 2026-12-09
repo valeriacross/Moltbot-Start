@@ -1,6 +1,6 @@
 # Valeria Cross AI — Moltbot
 
-**Ultimo aggiornamento:** 08/12/2026
+**Ultimo aggiornamento:** 09/12/2026
 
 Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valeria Cross.
 
@@ -12,11 +12,11 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 |-----|------|---------|-------|--------|
 | VogueBot | `Vogue_504.py` | 5.0.4 | colossal-giselle/vogue | 2 |
 | ArchitectBot | `Architect_400.py` | 4.0.0 | homely-annabelle/architect | 1 |
-| AtelierBot | `Atelier_308.py` | 3.0.8 | flexible-denna/atelier | 5 |
+| AtelierBot | `Atelier_309.py` | 3.0.9 | flexible-denna/atelier | 5 |
 | FiltroBot | `Filtro_300.py` | 3.0.0 | screeching-jobina/filtro | 1 |
-| SurpriseBot | `Surprise_304.py` | 3.0.4 | near-damara/surprise1 | 1 |
+| SurpriseBot | `Surprise_305.py` | 3.0.5 | near-damara/surprise1 | 1 |
 
-**Shared:** `shared300.py` v3.0.6 · **10 API key totali**
+**Shared:** `shared300.py` v3.0.7 · **10 API key totali**
 
 ---
 
@@ -26,11 +26,11 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 shared300.py         # Libreria condivisa
 Vogue_504.py         # Analisi foto/video → prompt VIDEO Flow (I2V/V2V, no testo)
 Architect_400.py     # Prompt testuale completo di un'immagine — nessun DNA Valeria
-Atelier_308.py       # Outfit analysis → prompt con filtri (filtro persistente)
+Atelier_309.py       # Outfit analysis → prompt con filtri (filtro persistente)
 atelier.py           # Ingresso fisso per Koyeb: avvia il file indicato in BOT_FILE
 vogue.py, architect.py, filtro.py, surprise.py   # Ingressi fissi per Koyeb, uno per bot, come atelier.py
 Filtro_300.py        # 7 categorie + LEGO + Mosaic + Scarabocchio + Director's Cut (12 registi)
-Surprise_304.py      # Location + outfit random + /pride + /flag
+Surprise_305.py      # Location + outfit random + /pride + /flag
 requirements.txt
 README.md
 ```
@@ -191,6 +191,8 @@ Dettagli storici in `HANDOFF-MASTER`, sezioni 2bis, 2ter, 2quater, 2quinquies, 2
 **TODO aperto (07/10):** Filtro 2.2.0/2.2.1 (Director's Cut + clausola di integrazione) non ancora ritestato dopo il fix del 06/10 — Walter deve verificare con la stessa foto di riferimento se il soggetto è ora correttamente reintegrato nella scena, su Villeneuve e idealmente su almeno un altro dei 12 registi. shared 2.4.17 (peso 75kg) non ancora verificato visivamente in produzione.
 
 **TODO aperto (09/10):** deploy con `pyTelegramBotAPI==4.37.0` non ancora osservato — Walter deve controllare al primo redeploy su Koyeb che polling, callback inline ed edit dei messaggi funzionino su tutti i bot (refactor interno dichiarato nelle note della 4.37.0); se qualcosa si rompe, primo sospetto è questo bump, rollback `==4.36.0`. Da confermare anche l'upper bound `google-genai<3`.
+
+**Il 09/12/2026 — corpo di nuovo femminile (shared 3.0.6 → 3.0.7, Atelier 3.0.8 → 3.0.9, Surprise 3.0.4 → 3.0.5).** Su richiesta di Walter: Nano Banana 2.1 rendeva un torso maschile con addominali in ogni scena. Le prove su Flow hanno escluso progetto, scena, capelli/barba e stile; il corpo è tornato femminile riscrivendo il blocco "SLIM, FIRM AND FIT BODY" (lean, toned, taut abdomen, toned shoulders) con parole femminili ("SLIM, FIRM FEMININE BODY": pancia piatta e liscia, contorni morbidi, spalle morbide), con "natural rounded C-cup bust, clearly visible under clothing", "wide rounded hips, shapely thighs" e di nuovo il BUST VOLUME in versione coppa C. Atelier (IDENTITY LOCK e 2 scene) e il mosaico /flag di Surprise usano "slim, firm feminine build/figure". Vogue invariato. Redeploy manuale di Vogue, Surprise, Filtro e Architect. Dettagli nell'HANDOFF, sezione 2septquadragesima.
 
 **L'08/12/2026, notte — esito delle prove (solo documentazione, nessun bot modificato).** Statue: Atelier riconosce la foto della statua in giardino ("🗿 Rilevata statua o opera: stone garden statue") e NB3 genera Valeria come statua di pietra nel giardino reale, occhiali e barba scolpiti. Coppa C: su NB 2.1, il modello d'uso quotidiano (NB3 ha poche generazioni al giorno), il seno è "decisamente diminuito"; in Flow la riga "The C-cup bust keeps its natural rounded volume, visible under clothing in every shot." dopo COEXISTENCE ha dato 2×4 immagini giudicate buone da Walter, che però ha deciso di non modificare i bot: la riga non è nel codice ed è la prima modifica da fare se serve più volume. La foto del volto non cambia il risultato (provati primi piani di ogni tipo; in Flow si allega solo il volto). Vogue: Flow non genera video con nudo, nemmeno da una statua o senza immagine di riferimento: limite del modello video, non del bot. Corretto il nome Koyeb di Surprise: `near-damara/surprise1`. Deploy automatico: i 5 bot stanno in 5 account Koyeb separati e l'app GitHub di Koyeb si collega a un solo account alla volta, quindi **solo Atelier si aggiorna da solo** a ogni push su `main`; Vogue, Filtro, Architect e Surprise richiedono un Redeploy manuale quando cambia il loro file, tutti e 4 quando cambia `shared300.py` (dettagli nell'HANDOFF).
 

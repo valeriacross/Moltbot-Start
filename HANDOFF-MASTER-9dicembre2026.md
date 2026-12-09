@@ -1,5 +1,5 @@
 # HANDOFF MASTER — Valeria Cross AI · Moltbot
-**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere); notte: esito delle prove
+**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere); notte: esito delle prove; aggiornato il 09/12/2026 (corpo di nuovo femminile)
 **Da:** Walter Caponi
 **Per:** prossima sessione Claude
 
@@ -44,7 +44,9 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 ---
 
-## 2. STATO FILE ATTUALE (08/12/2026)
+## 2. STATO FILE ATTUALE (09/12/2026)
+
+**Nota (09/12/2026):** corpo di nuovo femminile — shared 3.0.7, Atelier 3.0.9 (`Atelier_309.py`), Surprise 3.0.5 (`Surprise_305.py`); lanciatori `atelier.py` e `surprise.py` aggiornati. Vedi sezione 2septquadragesima.
 
 **Nota (08/12/2026, sera):** coppa C e statue/opere — shared 3.0.6, Atelier 3.0.8 (`Atelier_308.py`), Vogue 5.0.4 (`Vogue_504.py`), Surprise 3.0.4 (`Surprise_304.py`); lanciatori `atelier.py`, `vogue.py`, `surprise.py` aggiornati. Vedi sezione 2sexquadragesima.
 
@@ -86,12 +88,12 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 | File | Versione | Koyeb service | Run command | Chiavi API |
 |------|---------|---------------|--------------|-----------|
-| `shared300.py` | **3.0.6** | (comune a tutti) | — | — |
+| `shared300.py` | **3.0.7** | (comune a tutti) | — | — |
 | `Vogue_504.py` | **5.0.4** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
 | `Architect_400.py` | **4.0.0** | homely-annabelle/architect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Atelier_308.py` | **3.0.8** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
+| `Atelier_309.py` | **3.0.9** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Surprise_304.py` | **3.0.4** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Surprise_305.py` | **3.0.5** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
 **Totale chiavi API: 10** (Atelier 5 + Vogue 2 + Architect 1 + Filtro 1 + Surprise 1) — tutte e 10 confermate su progetti Google Cloud distinti il 04/07 (vedi sezione 2quinquies). Prima di quella verifica, Filtro e Surprise condividevano la stessa chiave fisica per un errore di assegnazione: risolto.
 
@@ -102,6 +104,36 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
 
 ---
+
+## 2septquadragesima. SESSIONE 09/12/2026 — CORPO DI NUOVO FEMMINILE (SHARED 3.0.7, ATELIER 3.0.9, SURPRISE 3.0.5)
+
+*Segnalazione di Walter.* Con Atelier 3.0.8 Nano Banana 2.1 in Flow rendeva un torso maschile (petto piatto, addominali, bikini su un petto da uomo) con ogni scena: prima cristalli e rete trasparente su lamiera con luce dura, poi una spiaggia con luce morbida. Walter accetta una coppa C naturale, non vuole un seno esagerato.
+
+*Prove su Flow (2.1, allegata solo la foto del volto).*
+- Prima, sulla scena dei cristalli: rimessi corpo D-cup e BUST VOLUME della 3.0.5, tolta la foto del volto, tolta la parola "male", provato "transfeminine", costume intero opaco, tolto il blocco SLIM con la coppa C: sempre maschile.
+- Prompt del 24/11 (bikini rosso) nel progetto del 24/11, oggi: femminile. Prompt della spiaggia di Atelier 3.0.8: maschile sia nel progetto nuovo sia in quello del 24/11, quindi il progetto non conta (2.1 è lo stesso modello ovunque; lite resta solo nei progetti vecchi).
+- Lite, progetto vecchio, prompt di oggi: metà delle immagini con corpo femminile ma volto perso (capelli lunghi, senza barba).
+- Prompt del 24/11 con la sola scena della spiaggia: femminile, quindi la causa è nella struttura del prompt di oggi.
+- Prompt di oggi con capelli, barba e occhiali del 24/11: maschile. In più con lo stile fotografico (senza ART STYLE): maschile.
+- Prompt di oggi + BUST VOLUME coppa C: maschile, con addominali.
+- Prompt di oggi + BUST VOLUME, senza "SLIM, FIRM AND FIT BODY": seno in circa metà delle immagini.
+- Blocco riscritto con parole femminili: seno in quasi tutte, pancia piatta. Con "wide rounded hips, shapely thighs": simile, corpo non appesantito. Con "natural rounded C-cup bust, clearly visible under clothing" (tolto "proportionate to the frame"): seno nella grande maggioranza delle immagini, qualche addominale ancora visibile. Questa è la versione messa nel codice.
+
+*Causa (probabile).* Il blocco "SLIM, FIRM AND FIT BODY" (shared 3.0.1, 27/11: "lean, toned", "flat, firm, taut abdomen", "toned shoulders") descrive un fisico atletico: con il volto maschile della foto, 2.1 lo rende come un uomo in forma. Era nato contro la pancia flaccida del corpo maschile, ma non toglieva la deriva verso il maschile: ne cambiava solo l'aspetto. Con la 3.0.6 (coppa C "proportionate to the frame", senza BUST VOLUME) non restava niente che tirasse verso il seno.
+
+*Cosa è cambiato.*
+- **shared 3.0.7:** `VALERIA_BODY_TONE` = "SLIM, FIRM FEMININE BODY: a slim, firm feminine figure: a smooth, flat, firm stomach with soft feminine contours, a clearly defined waist, soft rounded shoulders, slender smooth arms and slim shapely legs…". `VALERIA_BODY_STRONG`: "Natural rounded C-cup bust, clearly visible under clothing. Defined narrow waist, wide rounded hips, shapely thighs." e di nuovo "BUST VOLUME — ALWAYS VISIBLE" (coppa C) dopo COEXISTENCE. `VALERIA_BODY_SAFE`: "slim, firm feminine figure". Controllo di revisione "corpo sodo": "SLIM, FIRM FEMININE BODY".
+- **Atelier 3.0.9** (`Atelier_309.py`, `atelier.py`): IDENTITY LOCK e le 2 scene col vestito adattato al corpo dicono "slim, firm feminine build".
+- **Surprise 3.0.5** (`Surprise_305.py`, `surprise.py`): corpo del mosaico /flag con le stesse parole. /pride non toccato.
+- **Vogue 5.0.4:** nessuna modifica (prende il corpo da shared).
+
+*Lezione.* Le parole di tono muscolare (lean, toned, taut, fit, toned shoulders) spingono 2.1 verso un torso maschile anche dentro il blocco femminile: il tono va descritto con parole femminili. Per trovare la causa su Flow: partire da un prompt noto buono e cambiare un gruppo di blocchi alla volta.
+
+*Deploy.* Atelier si aggiorna da solo; Vogue, Surprise, Filtro e Architect con Redeploy manuale (shared cambiato).
+
+*Verificato offline.* py_compile e pyflakes puliti; `VALERIA_BODY_STRONG` stampato: identico al blocco corpo dell'ultima prova su Flow; nessun "toned", "lean", "taut" nei blocchi corpo; il controllo di revisione trova il nuovo titolo. **Non verificato:** un prompt generato dal bot dopo il deploy.
+
+*Rollback.* `shared300.py` del commit `eb41549`, `Atelier_308.py`, `Surprise_304.py` da Git. Atelier 3.0.9 e Surprise 3.0.5 girano anche con shared 3.0.6.
 
 ## 2sexquadragesima. SESSIONE 08/12/2026, SERA — VERIFICA DEPLOY, COPPA C, STATUE E OPERE (SHARED 3.0.6, ATELIER 3.0.8, VOGUE 5.0.4, SURPRISE 3.0.4)
 
