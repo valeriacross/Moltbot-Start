@@ -1,9 +1,19 @@
 """
 shared300.py — Valeria Cross AI · Oggetti comuni a tutti i bot
-Versione: 3.0.7
+Versione: 3.0.8
 
 REGOLA: questo file si aggiorna SEMPRE in-place con lo stesso nome shared300.py.
 Non rinominare mai in shared301.py o simili — tutti i bot importano da shared300.
+CHANGELOG 3.0.8 (09/12/2026): coppa D e tolto "male", su richiesta di Walter. Prove su Flow del 09/12
+  (Atelier Shooting, scena loft, Nano Banana 2.1, senza foto del volto): il corpo restava piatto e
+  maschile; togliendo la parola "male" da "60-year-old Italian male face" il corpo è venuto più
+  femminile (fianchi e petto più morbidi), anche se non del tutto. Il testo del corpo non era il
+  problema.
+  - Blocco volto (valeria_face): "60-year-old Italian male face" diventa "60-year-old Italian face".
+  - VALERIA_BODY_STRONG: "Natural rounded C-cup bust" diventa "Natural rounded D-cup bust"; BUST
+    VOLUME: "The natural D-cup bust". VALERIA_BODY_SAFE invariato (non nomina la coppa).
+  Rollback: shared300.py del commit 68e5aa7 da Git (Atelier 3.0.10, Surprise 3.0.6 e Vogue 5.0.5
+  girano anche con la 3.0.7).
 CHANGELOG 3.0.7 (09/12/2026): corpo di nuovo femminile, su richiesta di Walter. Dall'08/12 Flow
   (Nano Banana 2.1) rendeva un torso maschile (piatto, con addominali) in ogni scena. Prove su Flow
   del 09/12: con capelli/barba, stile o progetto del 24/11 il corpo restava maschile; cambiava
@@ -812,8 +822,8 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.7"
-SHARED_VERSION = "3.0.7"   # aggiornare ad ogni modifica
+VERSION = "3.0.8"
+SHARED_VERSION = "3.0.8"   # aggiornare ad ogni modifica
 SHARED_DATE    = "09/12/2026"  # aggiornare ad ogni modifica
 
 logger.info(f"📦 shared300.py v{VERSION} ({SHARED_DATE}) caricato — MODEL={MODEL} fallback={MODEL_FALLBACKS}")
@@ -879,7 +889,7 @@ def valeria_face(color=None):
         "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** The attached reference photo shows the exact face "
         "to reproduce. The reference photo is authoritative for the face, eyeglasses and beard — if anything "
         "below conflicts with it, the photo wins.\n"
-        "60-year-old Italian male face, oval-rectangular shape. "
+        "60-year-old Italian face, oval-rectangular shape. "
         "Ultra-detailed mature skin with visible pores, deep character wrinkles, crow's feet. "
         "Calm half-smile, no teeth shown.\n"
         "**Eyeglasses:** Exactly as shown in the attached reference photo — same shape, color and frame "
@@ -907,7 +917,7 @@ VALERIA_BODY_TONE = (
 
 VALERIA_BODY_STRONG = (
     "**MANDATORY BODY — FEMININE SILHOUETTE, HELD EXACTLY AS DESCRIBED:**\n"
-    "**Feminine hourglass proportions, 180cm, 75kg. Natural rounded C-cup bust, clearly visible under "
+    "**Feminine hourglass proportions, 180cm, 75kg. Natural rounded D-cup bust, clearly visible under "
     "clothing. Defined narrow waist, wide rounded hips, shapely thighs.**\n"
     + VALERIA_BODY_TONE +
     "Completely smooth, hairless skin on the torso, arms and legs. "
@@ -916,7 +926,7 @@ VALERIA_BODY_STRONG = (
     "**⚠️ COEXISTENCE — CRITICAL:** The silver-grey beard on the face and the feminine body coexist "
     "together in the same image, exactly as described — the beard stays exactly as specified above, "
     "the body stays exactly as specified here, both simultaneously, unchanged.\n"
-    "**⚠️ BUST VOLUME — ALWAYS VISIBLE:** The natural C-cup bust stays fully three-dimensional, rounded "
+    "**⚠️ BUST VOLUME — ALWAYS VISIBLE:** The natural D-cup bust stays fully three-dimensional, rounded "
     "and clearly visible in every image, under any clothing, framing or pose — never flattened, minimized "
     "or omitted, identically whether the skin is bare or covered.\n\n"
 )

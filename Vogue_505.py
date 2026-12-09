@@ -263,8 +263,12 @@ from shared300 import ART_STYLE_SECTION, art_style_of, object_style_of, art_styl
 # art_style_clause() aggiunge l'ARTWORK OBJECT LOCK e _notify_style() avvisa con "🗿 Rilevata statua o
 # opera". La coppa C arriva da VALERIA_BODY_STRONG di shared, nessun testo locale. Gira solo con
 # shared 3.0.6 (importa object_style_of). Rollback: Vogue_503.py da Git, che gira anche con shared 3.0.6.
-VERSION = "5.0.4"
-VERSION_DATE = "08/12/2026"
+# CHANGELOG 5.0.5 (09/12/2026): tolto "male" dal blocco volto, su richiesta di Walter (vedi shared 3.0.8):
+# "Mature Italian male face in his 60s" diventa "Mature Italian face in his 60s". La coppa D arriva
+# da VALERIA_BODY_STRONG di shared, nessun testo locale. Nessun'altra modifica. Gira con shared
+# 3.0.7 e 3.0.8. Rollback: Vogue_504.py da Git.
+VERSION = "5.0.5"
+VERSION_DATE = "09/12/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -488,7 +492,7 @@ def build_face_video(color=None):
     """Volto del video. color: colore degli occhiali (a caso fra blu, verde e rosso se None)."""
     color = color or random.choice(VALERIA_GLASSES_COLORS)
     return (
-        "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** Mature Italian male face in his 60s, oval "
+        "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** Mature Italian face in his 60s, oval "
         "shape, weathered sun-tanned skin, deep horizontal forehead wrinkles, pronounced smile "
         "creases beside the mouth, warm complexion.\n"
         "**Hair:** " + VALERIA_HAIR_TEXT[:1].upper() + VALERIA_HAIR_TEXT[1:] + ".\n"

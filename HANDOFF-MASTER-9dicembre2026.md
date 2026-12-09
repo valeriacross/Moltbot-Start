@@ -46,6 +46,8 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 ## 2. STATO FILE ATTUALE (09/12/2026)
 
+**Nota (09/12/2026, sera):** coppa D e tolto "male" — shared 3.0.8, Atelier 3.0.10 (`Atelier_3010.py`), Surprise 3.0.6 (`Surprise_306.py`), Vogue 5.0.5 (`Vogue_505.py`); lanciatori `atelier.py`, `surprise.py` e `vogue.py` aggiornati. Vedi sezione 2octoquadragesima.
+
 **Nota (09/12/2026):** corpo di nuovo femminile — shared 3.0.7, Atelier 3.0.9 (`Atelier_309.py`), Surprise 3.0.5 (`Surprise_305.py`); lanciatori `atelier.py` e `surprise.py` aggiornati. Vedi sezione 2septquadragesima.
 
 **Nota (08/12/2026, sera):** coppa C e statue/opere — shared 3.0.6, Atelier 3.0.8 (`Atelier_308.py`), Vogue 5.0.4 (`Vogue_504.py`), Surprise 3.0.4 (`Surprise_304.py`); lanciatori `atelier.py`, `vogue.py`, `surprise.py` aggiornati. Vedi sezione 2sexquadragesima.
@@ -88,12 +90,12 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 | File | Versione | Koyeb service | Run command | Chiavi API |
 |------|---------|---------------|--------------|-----------|
-| `shared300.py` | **3.0.7** | (comune a tutti) | — | — |
-| `Vogue_504.py` | **5.0.4** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
+| `shared300.py` | **3.0.8** | (comune a tutti) | — | — |
+| `Vogue_505.py` | **5.0.5** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
 | `Architect_400.py` | **4.0.0** | homely-annabelle/architect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Atelier_309.py` | **3.0.9** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
+| `Atelier_3010.py` | **3.0.10** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Surprise_305.py` | **3.0.5** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
+| `Surprise_306.py` | **3.0.6** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
 **Totale chiavi API: 10** (Atelier 5 + Vogue 2 + Architect 1 + Filtro 1 + Surprise 1) — tutte e 10 confermate su progetti Google Cloud distinti il 04/07 (vedi sezione 2quinquies). Prima di quella verifica, Filtro e Surprise condividevano la stessa chiave fisica per un errore di assegnazione: risolto.
 
@@ -104,6 +106,30 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
 
 ---
+
+## 2octoquadragesima. SESSIONE 09/12/2026, SERA — COPPA D E TOLTO "MALE" (SHARED 3.0.8, ATELIER 3.0.10, SURPRISE 3.0.6, VOGUE 5.0.5)
+
+*Segnalazione di Walter.* Anche dopo la 3.0.7 il corpo esce androgino (petto piatto, braccia muscolose) in Atelier Shooting, scena loft con body di pizzo marrone, sia su Nano Banana 3 sia su 2.1. Il prompt reale (incollato da Walter) contiene tutto il blocco corpo della 3.0.7 e nulla che lo contraddica.
+
+*Prove su Flow (09/12, sera).*
+- NB 3, ragionamento Alto: corpo androgino. NB 2.1, stesso prompt: androgino, con qualche eccezione. Quindi non dipende dal modello.
+- Senza foto del volto allegata (i volti cambiano da un'immagine all'altra): ancora androgino. Quindi non dipende dalla foto.
+- Con "Italian male face" cambiato in "Italian face": corpo più femminile (fianchi e petto più morbidi), ma braccia ancora un po' muscolose.
+- Nota: la mattina, su una scena diversa (cristalli), togliere "male" non aveva cambiato il corpo (vedi sessione 2septquadragesima). L'effetto della parola è quindi un indizio, non una causa confermata.
+- Nel riquadro con capelli verde acqua: viene dalla palette dell'analisi del riferimento ("Muted Teal (hair highlights)"), non dal codice.
+
+*Cosa è cambiato (su richiesta di Walter).*
+- **shared 3.0.8:** "60-year-old Italian male face" → "60-year-old Italian face"; VALERIA_BODY_STRONG e BUST VOLUME: "C-cup" → "D-cup".
+- **Atelier 3.0.10** (`Atelier_3010.py`, `atelier.py`): IDENTITY LOCK e le 2 scene col vestito adattato al corpo: "D-cup bust".
+- **Surprise 3.0.6** (`Surprise_306.py`, `surprise.py`): riepilogo del corpo, mosaico /flag "D-cup", e "WALTER — Italian face".
+- **Vogue 5.0.5** (`Vogue_505.py`, `vogue.py`): "Mature Italian face in his 60s" (la coppa D arriva da shared).
+- Regola "una sola versione al giorno per bot": già tolta da Walter settimane fa, quindi Atelier e Surprise hanno una seconda versione oggi.
+
+*Deploy.* Atelier si aggiorna da solo; Vogue e Surprise con Redeploy manuale (se non prende il commit nuovo: Settings → Save and deploy, funzionato su Architect). Filtro e Architect: solo se si vuole /shared allineato (non usano il blocco corpo cambiato).
+
+*Verificato offline.* py_compile pulito; `valeria_face("blue")` non contiene "male" e contiene "Italian face"; `VALERIA_BODY_STRONG` ha 2 "D-cup" e 0 "C-cup"; nessun "C-cup" né "male face" rimasto nel codice (solo nei changelog). **Non verificato:** un prompt generato dal bot dopo il deploy.
+
+*Rollback.* `shared300.py` del commit `68e5aa7`, `Atelier_309.py`, `Surprise_305.py`, `Vogue_504.py` da Git; Atelier 3.0.10, Surprise 3.0.6 e Vogue 5.0.5 girano anche con shared 3.0.7.
 
 ## 2septquadragesima. SESSIONE 09/12/2026 — CORPO DI NUOVO FEMMINILE (SHARED 3.0.7, ATELIER 3.0.9, SURPRISE 3.0.5)
 

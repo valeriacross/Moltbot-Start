@@ -361,7 +361,10 @@ logger = logging.getLogger(__name__)
 # Nel blocco IDENTITY LOCK e nelle 2 scene con il vestito adattato al corpo "slim, firm, toned build"
 # e "slim toned build" diventano "slim, firm feminine build". Gira con shared 3.0.6 e 3.0.7.
 # Rollback: Atelier_308.py da Git.
-VERSION = "3.0.9"
+# CHANGELOG 3.0.10 (09/12/2026): coppa D, su richiesta di Walter (vedi shared 3.0.8). Nel blocco
+# IDENTITY LOCK e nelle 2 scene con il vestito adattato al corpo "C-cup bust" diventa "D-cup bust".
+# Nessun'altra modifica. Gira con shared 3.0.7 e 3.0.8. Rollback: Atelier_309.py da Git.
+VERSION = "3.0.10"
 VERSION_DATE = "09/12/2026"
 TOKEN   = os.environ.get("TELEGRAM_TOKEN_CLOSET")
 
@@ -470,7 +473,7 @@ FILTERS = {
                     "Warm natural light entering from a large window (left side), creating golden reflections and soft shadows on skin and fabrics. "
                     "Neutral background, minimal bright room.\n\n"
                     "**Outfit:** Faithfully reproduce the exact garment from the reference photo provided: same model, same colors, same central decoration, "
-                    "same fabric details, adapted to body proportions (C-cup bust, hourglass figure, slim, firm feminine build) without changing design or color.\n\n"
+                    "same fabric details, adapted to body proportions (D-cup bust, hourglass figure, slim, firm feminine build) without changing design or color.\n\n"
                     "**Style:** Soft but directional lights: warm highlights on body high points (shoulders, bust, abdomen, thighs), "
                     "soft shadows in sheet folds. Luminous and natural skin. Intimate, sophisticated, photographic atmosphere, zero vulgarity.\n\n"
                 ),
@@ -487,7 +490,7 @@ FILTERS = {
                     "Soft diffused lighting with warm nocturnal ambient light, accent lamps creating an intimate, elegant and cinematic atmosphere. "
                     "Soft shadows, controlled contrast, natural and realistic skin rendering.\n\n"
                     "**Outfit:** Faithfully reproduce the exact garment from the reference photo provided: same model, same colors, same central decoration, "
-                    "same fabric details, adapted to body proportions (C-cup bust, hourglass figure, slim, firm feminine build) without changing design or color.\n\n"
+                    "same fabric details, adapted to body proportions (D-cup bust, hourglass figure, slim, firm feminine build) without changing design or color.\n\n"
                     "**Technical:** f/2.8, ISO 200, 1/160s, 85mm, soft cinematic depth of field, natural bokeh, warm diffused light, "
                     "ultra-detailed glossy finish, neutral color calibration, ultra-realistic 8K.\n\n"
                 ),
@@ -775,7 +778,7 @@ def _face_locks(scope: str = "single") -> str:
     scope="single": filtro e scatto singolo. scope="mosaic": mosaico a 4 scatti.
     Il volto rimanda sempre alla foto allegata (3.0.7: tolto il ramo del volto a testo)."""
     mosaic = scope == "mosaic"
-    shape = "the feminine hourglass silhouette, natural C-cup bust and slim, firm feminine build described above"
+    shape = "the feminine hourglass silhouette, natural D-cup bust and slim, firm feminine build described above"
     body = (
         "The body keeps " + shape + ", with completely "
         "smooth, hairless skin on the torso, arms and legs"

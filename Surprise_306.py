@@ -119,7 +119,11 @@ from shared300 import valeria_face, VALERIA_BODY_STRONG, VALERIA_WATERMARK
 # with a smooth, flat, firm stomach and soft feminine contours" al posto di "Slim, firm, toned figure
 # with a flat firm abdomen". /pride non toccato. Gira con shared 3.0.6 e 3.0.7. Rollback:
 # Surprise_304.py da Git.
-VERSION = "3.0.5"
+# CHANGELOG 3.0.6 (09/12/2026): coppa D e tolto "male", su richiesta di Walter (vedi shared 3.0.8).
+# Riepilogo del corpo "D-cup bust", prompt del mosaico /flag "natural rounded D-cup bust", e
+# "WALTER — male Italian face" diventa "WALTER — Italian face". Nessun'altra modifica. Gira con
+# shared 3.0.7 e 3.0.8. Rollback: Surprise_305.py da Git.
+VERSION = "3.0.6"
 VERSION_DATE = "09/12/2026"
 
 # --- LOGGING ---
@@ -1054,7 +1058,7 @@ def _mini_prompt_from_scenario(scenario, tipo):
         f"🎨 <b>Style:</b> {html.escape(_short(scenario.get('style', ''), 200))}\n"
         f"💃 <b>Pose:</b> {html.escape(_short(scenario.get('pose', ''), 200))}\n"
         f"✨ <b>Mood:</b> {html.escape(_short(scenario.get('mood', ''), 200))}\n"
-        f"🏛 <b>Body:</b> Feminine hourglass, 180cm 75kg, C-cup bust, slim and toned, smooth skin"
+        f"🏛 <b>Body:</b> Feminine hourglass, 180cm 75kg, D-cup bust, slim and toned, smooth skin"
     )
 
 # --- /start ---
@@ -1391,7 +1395,7 @@ def cmd_shared(m):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 WALTER_DNA = (
-    "WALTER — male Italian face approximately 60 years old, silver-grey short hair "
+    "WALTER — Italian face approximately 60 years old, silver-grey short hair "
     "(sides 1-2cm, top maximum 15cm, nape exposed), silver-grey beard 6-7cm, "
     "thin octagonal Vogue Havana dark tortoiseshell frame eyeglasses, always present, "
     "hourglass feminine body silhouette, smooth hairless skin, soft curves. "
@@ -1774,7 +1778,7 @@ def _build_flag_prompt() -> str:
         "---\n\n"
         "**FACE:** Use the attached reference image — ZERO identity drift across all 6 panels.\n\n"
         "**BODY — HELD EXACTLY AS DESCRIBED:**\n"
-        "Feminine hourglass. Height 180 cm, natural rounded C-cup bust, defined narrow waist, wide rounded hips. "
+        "Feminine hourglass. Height 180 cm, natural rounded D-cup bust, defined narrow waist, wide rounded hips. "
         "Slim, firm feminine figure with a smooth, flat, firm stomach and soft feminine contours. "
         "Completely smooth, hairless skin throughout. Long slim legs.\n\n"
         "---\n\n"
