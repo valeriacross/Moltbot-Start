@@ -1,5 +1,5 @@
 # HANDOFF MASTER — Valeria Cross AI · Moltbot
-**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere); notte: esito delle prove; aggiornato il 09/12/2026 (corpo di nuovo femminile)
+**Generato:** 13/11/2026, sera inoltrata — secondo giro; aggiornato il 23/11/2026 (notte: nuovi nomi file, versioni 3.0.0+); aggiornato il 27/11/2026 (corpo tonico, capelli/barba allineati, occhiali blu sottili); aggiornato il 28/11/2026 (tessuti trasparenti, disegni nello stile originale); aggiornato il 29/11/2026 (location di Surprise); aggiornato l'08/12/2026 (dipendenze all'ultima versione, tolto il volto a testo); aggiornato l'08/12/2026, sera (coppa C, statue e opere); notte: esito delle prove; aggiornato il 09/12/2026 (corpo di nuovo femminile); aggiornato il 10/12/2026 (volto dalle foto reali)
 **Da:** Walter Caponi
 **Per:** prossima sessione Claude
 
@@ -46,6 +46,8 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 ## 2. STATO FILE ATTUALE (09/12/2026)
 
+**Nota (10/12/2026):** volto aggiornato dalle foto reali di Walter — shared 3.0.9, Atelier 3.0.11 (`Atelier_3011.py`), Vogue 5.0.6 (`Vogue_506.py`); lanciatori `atelier.py` e `vogue.py` aggiornati. Vedi sezione 2novemquadragesima. Il file HANDOFF è stato rinominato `HANDOFF-MASTER-9dicembre2026.md` → `HANDOFF-MASTER-10dicembre2026.md`.
+
 **Nota (09/12/2026, sera):** coppa D e tolto "male" — shared 3.0.8, Atelier 3.0.10 (`Atelier_3010.py`), Surprise 3.0.6 (`Surprise_306.py`), Vogue 5.0.5 (`Vogue_505.py`); lanciatori `atelier.py`, `surprise.py` e `vogue.py` aggiornati. Vedi sezione 2octoquadragesima.
 
 **Nota (09/12/2026):** corpo di nuovo femminile — shared 3.0.7, Atelier 3.0.9 (`Atelier_309.py`), Surprise 3.0.5 (`Surprise_305.py`); lanciatori `atelier.py` e `surprise.py` aggiornati. Vedi sezione 2septquadragesima.
@@ -90,10 +92,10 @@ Walter Caponi, sviluppatore solo, basato a Lisbona. Progetto: "Valeria Cross AI"
 
 | File | Versione | Koyeb service | Run command | Chiavi API |
 |------|---------|---------------|--------------|-----------|
-| `shared300.py` | **3.0.8** | (comune a tutti) | — | — |
-| `Vogue_505.py` | **5.0.5** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
+| `shared300.py` | **3.0.9** | (comune a tutti) | — | — |
+| `Vogue_506.py` | **5.0.6** | colossal-giselle/vogue | `python vogue.py` (ingresso fisso → `BOT_FILE`) | 2 |
 | `Architect_400.py` | **4.0.0** | homely-annabelle/architect | `python architect.py` (ingresso fisso → `BOT_FILE`) | 1 |
-| `Atelier_3010.py` | **3.0.10** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
+| `Atelier_3011.py` | **3.0.11** | flexible-denna/atelier | `python atelier.py` (ingresso fisso → `BOT_FILE`) | 5 |
 | `Filtro_300.py` | **3.0.0** | screeching-jobina/filtro | `python filtro.py` (ingresso fisso → `BOT_FILE`) | 1 |
 | `Surprise_306.py` | **3.0.6** | near-damara/surprise1 | `python surprise.py` (ingresso fisso → `BOT_FILE`) | 1 |
 
@@ -104,6 +106,26 @@ Repository: `valeriacross/Moltbot-Start` — region Frankfurt.
 **Nota versioning (corretta il 10/07):** il numero nel nome file **corrisponde sempre esattamente** alla VERSION interna, senza punti (es. `2.0.4` → `Atelier_204.py`, `3.0.2` → `Architect_302.py`) — non è un contatore progressivo indipendente. Su un salto di versione non incrementale (es. `2.0.6` → `3.0.0`), il nome file deve riflettere il nuovo numero di versione per intero, non "il prossimo della sequenza". Vedi sezione 2duodecies per il dettaglio dell'errore fatto e corretto in questa data.
 
 **Nota chiavi (25/06):** una chiave spostata da Architect (2→1) ad Atelier (4→5). `C_shared100.py` ora legge fino a `GOOGLE_API_KEY_5`.
+
+---
+
+## 2novemquadragesima. SESSIONE 10/12/2026 — VOLTO DALLE FOTO REALI (SHARED 3.0.9, ATELIER 3.0.11, VOGUE 5.0.6)
+
+*Richiesta di Walter.* Aggiornare il DNA del volto con due foto di oggi: un selfie in bagno senza occhiali (capelli tirati indietro, visibili anche di nuca nello specchio) e un selfie all'aperto con gli occhiali. *Decisioni (domande fatte prima di scrivere):* solo il volto (età e corpo invariati); tutti i bot che usano il DNA; `/pride` escluso perché non verrà più usato; le tre montature (blu, verde, rosso) hanno tutte la forma della foto; il verde è "dark green"; capelli lisci come nella prima foto; occhi castano scuro aggiunti.
+
+*Confronto con il testo di prima.* Capelli confermati (grigio argento, all'indietro, attaccatura alta, fino alla nuca), in più: quasi bianchi davanti, grigio cenere dietro, lisci e aderenti, fronte ampia. Barba più bianca del "salt-and-pepper" scritto. **Occhiali sbagliati:** erano "round panto-style", sono rettangolari con angoli morbidi e due rivetti argentati. **Pelle sbagliata in Vogue:** "weathered sun-tanned skin, warm complexion", è chiara e rosata.
+
+*Cosa è cambiato.*
+- **shared 3.0.9:** `VALERIA_HAIR_TEXT` ("…almost white at the front and darker ash-grey at the back, combed straight back from a very high receding hairline that leaves a broad bare forehead, smooth and sleek, lying close to the head and reaching the nape"); `VALERIA_BEARD_TEXT` ("neatly kept natural beard, almost white on the chin and grey along the sides, longer on the chin and ending in a rounded shape just below the jaw, short and sparse along the cheeks, with a grey-white moustache"); `glasses_text()` ("rectangular glasses with softly rounded corners, a medium-thick translucent {colore} acetate frame and two small silver rivets at the hinges"); `VALERIA_GLASSES_COLORS` = blue, dark green, red; `valeria_face()` con guance piene, carnagione chiara e rosata con qualche macchia di sole, occhi castano scuro, sopracciglia grigio-bianche, rughe orizzontali sulla fronte; COEXISTENCE "grey-white beard"; controllo di revisione "barba video" = "neatly kept natural beard"; regola 4 di `review_and_fix()` in modalità foto: tolto "Male" (era rimasto, come in shared 3.0.8 per il volto).
+- **Atelier 3.0.11** (`Atelier_3011.py`, `atelier.py`): IDENTITY LOCK con "neatly kept grey-white beard".
+- **Vogue 5.0.6** (`Vogue_506.py`, `vogue.py`): `build_face_video()` con la stessa pelle, occhi e sopracciglia di shared, senza "sun-tanned".
+- **Surprise 3.0.6:** nessuna modifica di codice (usa `valeria_face()` di shared). `/pride` (righe WALTER) non toccato.
+
+*Deploy.* Atelier si aggiorna da solo; Vogue e Surprise con Redeploy manuale; Filtro e Architect solo per allineare lo shared (non usano il volto).
+
+*Verificato offline.* py_compile e pyflakes puliti; i bot si importano con le versioni nuove; su 60 prompt di Atelier ogni prompt ha un solo colore di occhiali ed escono tutti e tre; prompt video di Vogue con rivetti, carnagione rosata, nessun "tanned"; una revisione che perde la barba viene scartata; `grep` senza residui di "panto", "salt-and-pepper", "sun-tanned", "neatly trimmed", "tousled" fuori dai commenti (resta solo `/pride` di Surprise, escluso). **Non verificato:** resa in Flow.
+
+*Rollback.* `shared300.py` del commit `8742367`, `Atelier_3010.py`, `Vogue_505.py` da Git; Atelier 3.0.11 e Vogue 5.0.6 girano anche con shared 3.0.8 (cambiano solo testi).
 
 ---
 

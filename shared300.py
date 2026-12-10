@@ -1,9 +1,19 @@
 """
 shared300.py — Valeria Cross AI · Oggetti comuni a tutti i bot
-Versione: 3.0.8
+Versione: 3.0.9
 
 REGOLA: questo file si aggiorna SEMPRE in-place con lo stesso nome shared300.py.
 Non rinominare mai in shared301.py o simili — tutti i bot importano da shared300.
+CHANGELOG 3.0.9 (10/12/2026): volto aggiornato da due foto reali di Walter del 10/12, su sua richiesta
+  (solo il volto). Capelli: quasi bianchi davanti e grigio cenere dietro, tirati indietro lisci da
+  un'attaccatura molto alta e arretrata, fronte ampia, fino alla nuca. Barba: "neatly kept natural beard",
+  quasi bianca sul mento e grigia ai lati, più lunga sul mento e arrotondata appena sotto la mandibola,
+  corta e rada sulle guance, baffi grigio-bianchi (controllo di revisione aggiornato). Occhiali:
+  rettangolari con angoli morbidi, acetato traslucido di medio spessore, due piccoli rivetti argentati
+  alle cerniere; colori blu, verde scuro ("dark green") o rosso. Viso: guance piene, carnagione chiara e
+  rosata con qualche macchia di sole sulla fronte, occhi castano scuro, sopracciglia grigio-bianche di
+  medio spessore. COEXISTENCE: "grey-white beard". Regola 4 di review_and_fix() (modalità foto): tolto
+  "Male" come già nel volto dalla 3.0.8. Corpo invariato.
 CHANGELOG 3.0.8 (09/12/2026): coppa D e tolto "male", su richiesta di Walter. Prove su Flow del 09/12
   (Atelier Shooting, scena loft, Nano Banana 2.1, senza foto del volto): il corpo restava piatto e
   maschile; togliendo la parola "male" da "60-year-old Italian male face" il corpo è venuto più
@@ -822,9 +832,9 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.8"
-SHARED_VERSION = "3.0.8"   # aggiornare ad ogni modifica
-SHARED_DATE    = "09/12/2026"  # aggiornare ad ogni modifica
+VERSION = "3.0.9"
+SHARED_VERSION = "3.0.9"   # aggiornare ad ogni modifica
+SHARED_DATE    = "10/12/2026"  # aggiornare ad ogni modifica
 
 logger.info(f"📦 shared300.py v{VERSION} ({SHARED_DATE}) caricato — MODEL={MODEL} fallback={MODEL_FALLBACKS}")
 
@@ -858,22 +868,24 @@ def is_allowed(uid: int) -> bool:
 # Capelli, barba e occhiali descritti a parole: UNA sola fonte (3.0.1), usata da VALERIA_FACE,
 # dalle regole di review_and_fix(), da Vogue video e dai blocchi di Atelier.
 VALERIA_HAIR_TEXT = (
-    "silver-grey hair combed back from a high receding hairline, thinner at the front and longer at the "
-    "back, reaching the nape, natural slightly tousled texture"
+    "silver-grey hair, almost white at the front and darker ash-grey at the back, combed straight back "
+    "from a very high receding hairline that leaves a broad bare forehead, smooth and sleek, lying close to "
+    "the head and reaching the nape"
 )
 VALERIA_BEARD_TEXT = (
-    "neatly trimmed natural beard, salt-and-pepper grey with silver tones, slightly longer and rounded at "
-    "the chin, short and tidy along the cheeks, with a grey moustache of the same shade"
+    "neatly kept natural beard, almost white on the chin and grey along the sides, longer on the chin and "
+    "ending in a rounded shape just below the jaw, short and sparse along the cheeks, with a grey-white "
+    "moustache"
 )
 # 3.0.2 — occhiali: tre paia identici in tre colori, scelti a caso a ogni prompt.
-VALERIA_GLASSES_COLORS = ("blue", "green", "red")
+VALERIA_GLASSES_COLORS = ("blue", "dark green", "red")   # 3.0.9: verde scuro dalla foto
 
 
 def glasses_text(color=None):
-    """Descrizione degli occhiali con un colore a caso fra blu, verde e rosso (o quello indicato)."""
+    """Descrizione degli occhiali con un colore a caso fra blu, verde scuro e rosso (o quello indicato)."""
     color = color or random.choice(VALERIA_GLASSES_COLORS)
-    return ("round panto-style glasses with a medium-thick translucent " + color
-            + " acetate frame, always worn")
+    return ("rectangular glasses with softly rounded corners, a medium-thick translucent " + color
+            + " acetate frame and two small silver rivets at the hinges, always worn")
 
 
 VALERIA_GLASSES_TEXT = glasses_text("blue")   # compatibilità: colore fisso blu
@@ -889,8 +901,9 @@ def valeria_face(color=None):
         "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** The attached reference photo shows the exact face "
         "to reproduce. The reference photo is authoritative for the face, eyeglasses and beard — if anything "
         "below conflicts with it, the photo wins.\n"
-        "60-year-old Italian face, oval-rectangular shape. "
-        "Ultra-detailed mature skin with visible pores, deep character wrinkles, crow's feet. "
+        "60-year-old Italian face, oval-rectangular shape with full cheeks, fair rosy complexion with a few "
+        "light sun spots on the forehead, dark brown eyes, grey-white eyebrows of medium thickness. "
+        "Ultra-detailed mature skin with visible pores, deep horizontal forehead wrinkles, crow's feet. "
         "Calm half-smile, no teeth shown.\n"
         "**Eyeglasses:** Exactly as shown in the attached reference photo — same shape, color and frame "
         "thickness. Always present. If no reference photo is attached: " + glasses_text(color) + ".\n"
@@ -923,7 +936,7 @@ VALERIA_BODY_STRONG = (
     "Completely smooth, hairless skin on the torso, arms and legs. "
     "Smooth porcelain skin. PHOTOGRAPHIC UNITY: skin tone, warmth and texture perfectly continuous "
     "from face → neck → shoulders → chest → arms.\n"
-    "**⚠️ COEXISTENCE — CRITICAL:** The silver-grey beard on the face and the feminine body coexist "
+    "**⚠️ COEXISTENCE — CRITICAL:** The grey-white beard on the face and the feminine body coexist "
     "together in the same image, exactly as described — the beard stays exactly as specified above, "
     "the body stays exactly as specified here, both simultaneously, unchanged.\n"
     "**⚠️ BUST VOLUME — ALWAYS VISIBLE:** The natural D-cup bust stays fully three-dimensional, rounded "
@@ -939,7 +952,7 @@ VALERIA_BODY_SAFE = (
     "Completely smooth, hairless skin on the torso, arms and legs. "
     "Smooth porcelain skin. PHOTOGRAPHIC UNITY: skin tone, warmth and texture perfectly continuous "
     "from face → neck → shoulders → chest → arms.\n"
-    "**⚠️ COEXISTENCE — CRITICAL:** The silver-grey beard on the face and the feminine body coexist "
+    "**⚠️ COEXISTENCE — CRITICAL:** The grey-white beard on the face and the feminine body coexist "
     "together in the same image, exactly as described — the beard stays exactly as specified above, "
     "the body stays exactly as specified here, both simultaneously, unchanged.\n"
     "**⚠️ SILHOUETTE — ALWAYS VISIBLE:** The shapely feminine chest and defined waist silhouette stays fully "
@@ -1447,7 +1460,7 @@ _REVIEW_REQUIRED = (
     ("GENERATION INSTRUCTIONS", r"--- GENERATION INSTRUCTIONS ---"),
     ("clip video", r"single short video clip"),
     ("ripresa unica", r"single continuous shot"),
-    ("barba video", r"(?i)neatly trimmed natural beard"),     # 3.0.2 (3.0.1: bushy silver-white beard)
+    ("barba video", r"(?i)neatly kept natural beard"),        # 3.0.9 (3.0.2: neatly trimmed natural beard)
     ("corpo sodo", r"SLIM, FIRM FEMININE BODY"),              # 3.0.7 (3.0.1: AND FIT)
     ("EYEGLASSES MANDATORY", r"EYEGLASSES\s*[\u2014\u2013-]+\s*MANDATORY"),
     ("movimento riprodotto", r"Reproduce the exact movement"),
@@ -1545,7 +1558,7 @@ def _review_rules(face_mode: str = "photo"):
         )
         r4 = (
             "4. SUBJECT BLEED: Remove any physical description belonging to the original reference subject. "
-            "Valeria Cross DNA: Male Italian face 60yo, beard and eyeglasses exactly as shown in the attached "
+            "Valeria Cross DNA: Italian face 60yo, beard and eyeglasses exactly as shown in the attached "
             "reference photo, " + VALERIA_HAIR_TEXT + ", slim toned hourglass body, smooth skin.\n\n"
         )
     return r1, r2, r4

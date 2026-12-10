@@ -1,6 +1,6 @@
 # Valeria Cross AI — Moltbot
 
-**Ultimo aggiornamento:** 09/12/2026
+**Ultimo aggiornamento:** 10/12/2026
 
 Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valeria Cross.
 
@@ -10,13 +10,13 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 
 | Bot | File | Versione | Koyeb | Chiavi |
 |-----|------|---------|-------|--------|
-| VogueBot | `Vogue_505.py` | 5.0.5 | colossal-giselle/vogue | 2 |
+| VogueBot | `Vogue_506.py` | 5.0.6 | colossal-giselle/vogue | 2 |
 | ArchitectBot | `Architect_400.py` | 4.0.0 | homely-annabelle/architect | 1 |
-| AtelierBot | `Atelier_3010.py` | 3.0.10 | flexible-denna/atelier | 5 |
+| AtelierBot | `Atelier_3011.py` | 3.0.11 | flexible-denna/atelier | 5 |
 | FiltroBot | `Filtro_300.py` | 3.0.0 | screeching-jobina/filtro | 1 |
 | SurpriseBot | `Surprise_306.py` | 3.0.6 | near-damara/surprise1 | 1 |
 
-**Shared:** `shared300.py` v3.0.8 · **10 API key totali**
+**Shared:** `shared300.py` v3.0.9 · **10 API key totali**
 
 ---
 
@@ -24,9 +24,9 @@ Sistema multi-bot Telegram per la generazione di prompt Flow con il DNA di Valer
 
 ```
 shared300.py         # Libreria condivisa
-Vogue_505.py         # Analisi foto/video → prompt VIDEO Flow (I2V/V2V, no testo)
+Vogue_506.py         # Analisi foto/video → prompt VIDEO Flow (I2V/V2V, no testo)
 Architect_400.py     # Prompt testuale completo di un'immagine — nessun DNA Valeria
-Atelier_3010.py      # Outfit analysis → prompt con filtri (filtro persistente)
+Atelier_3011.py      # Outfit analysis → prompt con filtri (filtro persistente)
 atelier.py           # Ingresso fisso per Koyeb: avvia il file indicato in BOT_FILE
 vogue.py, architect.py, filtro.py, surprise.py   # Ingressi fissi per Koyeb, uno per bot, come atelier.py
 Filtro_300.py        # 7 categorie + LEGO + Mosaic + Scarabocchio + Director's Cut (12 registi)
@@ -191,6 +191,8 @@ Dettagli storici in `HANDOFF-MASTER`, sezioni 2bis, 2ter, 2quater, 2quinquies, 2
 **TODO aperto (07/10):** Filtro 2.2.0/2.2.1 (Director's Cut + clausola di integrazione) non ancora ritestato dopo il fix del 06/10 — Walter deve verificare con la stessa foto di riferimento se il soggetto è ora correttamente reintegrato nella scena, su Villeneuve e idealmente su almeno un altro dei 12 registi. shared 2.4.17 (peso 75kg) non ancora verificato visivamente in produzione.
 
 **TODO aperto (09/10):** deploy con `pyTelegramBotAPI==4.37.0` non ancora osservato — Walter deve controllare al primo redeploy su Koyeb che polling, callback inline ed edit dei messaggi funzionino su tutti i bot (refactor interno dichiarato nelle note della 4.37.0); se qualcosa si rompe, primo sospetto è questo bump, rollback `==4.36.0`. Da confermare anche l'upper bound `google-genai<3`.
+
+**Il 10/12/2026 — volto aggiornato da due foto reali (shared 3.0.8 → 3.0.9, Atelier 3.0.10 → 3.0.11, Vogue 5.0.5 → 5.0.6).** Su richiesta di Walter, solo il volto, per tutti i bot che usano il DNA (`/pride` escluso: non verrà più usato). Capelli quasi bianchi davanti e grigio cenere dietro, tirati indietro lisci da un'attaccatura molto alta, fino alla nuca; barba "neatly kept natural beard", quasi bianca sul mento e grigia ai lati, arrotondata appena sotto la mandibola, baffi grigio-bianchi; occhiali **rettangolari con angoli morbidi**, acetato traslucido di medio spessore con due rivetti argentati, in blu, **verde scuro** o rosso; guance piene, carnagione chiara e rosata (in Vogue era "abbronzata"), occhi castano scuro, sopracciglia grigio-bianche. Surprise prende il volto da shared (codice invariato). Atelier si aggiorna da solo; **Redeploy manuale di Vogue e Surprise** (Filtro e Architect solo per allineare lo shared). Non ancora provato in Flow. Dettagli nell'HANDOFF, sezione 2novemquadragesima.
 
 **Il 09/12/2026, sera — coppa D e tolto "male" (shared 3.0.7 → 3.0.8, Atelier 3.0.9 → 3.0.10, Surprise 3.0.5 → 3.0.6, Vogue 5.0.4 → 5.0.5).** Su richiesta di Walter. Nuova prova in Flow (Atelier Shooting, scena loft, Nano Banana 2.1, senza foto del volto): corpo ancora piatto e maschile; togliendo la parola "male" da "60-year-old Italian male face" il corpo è venuto più femminile (fianchi e petto più morbidi), ma non del tutto. Tolto "male" dal blocco volto di shared, dal blocco volto di Vogue e da "WALTER — male Italian face" di Surprise; "C-cup" diventa "D-cup" in shared (corpo e BUST VOLUME), Atelier (IDENTITY LOCK e 2 scene) e Surprise (riepilogo e mosaico /flag). Atelier si aggiorna da solo; Redeploy manuale di Vogue e Surprise; Filtro e Architect solo se si vuole allineare lo shared. Nota: il 09/12 mattina, su una scena diversa (cristalli), togliere "male" non aveva cambiato il corpo: l'effetto non è confermato su tutte le scene. Dettagli nell'HANDOFF, sezione 2octoquadragesima.
 

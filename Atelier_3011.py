@@ -361,11 +361,14 @@ logger = logging.getLogger(__name__)
 # Nel blocco IDENTITY LOCK e nelle 2 scene con il vestito adattato al corpo "slim, firm, toned build"
 # e "slim toned build" diventano "slim, firm feminine build". Gira con shared 3.0.6 e 3.0.7.
 # Rollback: Atelier_308.py da Git.
+# CHANGELOG 3.0.11 (10/12/2026): volto aggiornato dalle foto reali di Walter (vedi shared 3.0.9).
+# Nel blocco IDENTITY LOCK la barba è "grey-white beard" (era "neatly trimmed grey beard"); capelli,
+# occhiali e volto arrivano da shared. Rollback: Atelier_3010.py da Git.
 # CHANGELOG 3.0.10 (09/12/2026): coppa D, su richiesta di Walter (vedi shared 3.0.8). Nel blocco
 # IDENTITY LOCK e nelle 2 scene con il vestito adattato al corpo "C-cup bust" diventa "D-cup bust".
 # Nessun'altra modifica. Gira con shared 3.0.7 e 3.0.8. Rollback: Atelier_309.py da Git.
-VERSION = "3.0.10"
-VERSION_DATE = "09/12/2026"
+VERSION = "3.0.11"
+VERSION_DATE = "10/12/2026"
 TOKEN   = os.environ.get("TELEGRAM_TOKEN_CLOSET")
 
 # GeminiClient da C_shared100 v2.2.0 — gestisce nativamente la rotation
@@ -787,7 +790,7 @@ def _face_locks(scope: str = "single") -> str:
     )
     identity = (
         "**\u26a0\ufe0f IDENTITY LOCK \u2014 ABSOLUTE PRIORITY:** The face stays mature, around 60 years old, with the "
-        "neatly trimmed grey beard and eyeglasses always present, exactly as shown in the attached reference photo, "
+        "neatly kept grey-white beard and eyeglasses always present, exactly as shown in the attached reference photo, "
         "identical to the reference identity with zero drift"
         + (", in EVERY shot" if mosaic else "")
         + ". " + body

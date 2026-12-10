@@ -7,7 +7,7 @@ import os
 import re
 import runpy
 
-BOT_FILE = "Vogue_505.py"
+BOT_FILE = "Vogue_506.py"
 
 
 def _num(path):

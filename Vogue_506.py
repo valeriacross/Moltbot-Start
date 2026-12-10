@@ -263,12 +263,17 @@ from shared300 import ART_STYLE_SECTION, art_style_of, object_style_of, art_styl
 # art_style_clause() aggiunge l'ARTWORK OBJECT LOCK e _notify_style() avvisa con "🗿 Rilevata statua o
 # opera". La coppa C arriva da VALERIA_BODY_STRONG di shared, nessun testo locale. Gira solo con
 # shared 3.0.6 (importa object_style_of). Rollback: Vogue_503.py da Git, che gira anche con shared 3.0.6.
+# CHANGELOG 5.0.6 (10/12/2026): volto aggiornato dalle foto reali di Walter (vedi shared 3.0.9).
+# build_face_video(): carnagione chiara e rosata con qualche macchia di sole (era "weathered
+# sun-tanned skin, warm complexion"), guance piene, occhi castano scuro, sopracciglia grigio-bianche.
+# Capelli, barba e occhiali (rettangolari, blu/verde scuro/rosso) arrivano da shared.
+# Rollback: Vogue_505.py da Git.
 # CHANGELOG 5.0.5 (09/12/2026): tolto "male" dal blocco volto, su richiesta di Walter (vedi shared 3.0.8):
 # "Mature Italian male face in his 60s" diventa "Mature Italian face in his 60s". La coppa D arriva
 # da VALERIA_BODY_STRONG di shared, nessun testo locale. Nessun'altra modifica. Gira con shared
 # 3.0.7 e 3.0.8. Rollback: Vogue_504.py da Git.
-VERSION = "5.0.5"
-VERSION_DATE = "09/12/2026"
+VERSION = "5.0.6"
+VERSION_DATE = "10/12/2026"
 
 # --- LOGGING ---
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -489,12 +494,13 @@ EDITORIAL_WRAPPER_VIDEO = (
 # "simile". Isolata qui, come tutto il resto dell'esperimento video — shared non toccato,
 # VALERIA_FACE resta invariata per Atelier (dove allegare la foto reale funziona bene).
 def build_face_video(color=None):
-    """Volto del video. color: colore degli occhiali (a caso fra blu, verde e rosso se None)."""
+    """Volto del video. color: colore degli occhiali (a caso fra blu, verde scuro e rosso se None)."""
     color = color or random.choice(VALERIA_GLASSES_COLORS)
     return (
-        "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** Mature Italian face in his 60s, oval "
-        "shape, weathered sun-tanned skin, deep horizontal forehead wrinkles, pronounced smile "
-        "creases beside the mouth, warm complexion.\n"
+        "**⚠️ FACE IDENTITY LOCK — ABSOLUTE PRIORITY:** Mature Italian face in his 60s, oval-rectangular "
+        "shape with full cheeks, fair rosy complexion with a few light sun spots on the forehead, dark brown "
+        "eyes, grey-white eyebrows of medium thickness, deep horizontal forehead wrinkles, pronounced smile "
+        "creases beside the mouth.\n"
         "**Hair:** " + VALERIA_HAIR_TEXT[:1].upper() + VALERIA_HAIR_TEXT[1:] + ".\n"
         "**⚠️ BEARD — MANDATORY — NON-NEGOTIABLE:** " + VALERIA_BEARD_TEXT[:1].upper() + VALERIA_BEARD_TEXT[1:]
         + ". Clearly visible in every shot, a permanent part of the identity.\n"
