@@ -832,7 +832,9 @@ GEMINI_MAX_ATTEMPTS = 16     # tetto assoluto di chiamate API per singolo genera
 GEMINI_HTTP_TIMEOUT_S = float(os.environ.get("GEMINI_HTTP_TIMEOUT_S", "120"))   # 2.4.22 — timeout di ogni chiamata HTTP
 
 # Versione
-VERSION = "3.0.9"
+# CHANGELOG 3.0.10 (15/12/2026): riferimenti in bianco e nero, su richiesta di Walter. L'analisi ha il campo
+# COLOR MODE e apply_color_mode() impone il bianco e nero a tutta l'immagine, firma e scarpetta comprese.
+VERSION = "3.0.10"
 SHARED_VERSION = "3.0.9"   # aggiornare ad ogni modifica
 SHARED_DATE    = "10/12/2026"  # aggiornare ad ogni modifica
 
@@ -1182,6 +1184,30 @@ def art_style_clause(scene_description: str) -> str:
         "The camera, lens and lighting indications describe framing, perspective and light inside the artwork. "
         "The style stays identical in every shot.\n\n"
     )
+
+_MONOCHROME_RE = re.compile(r"COLOR MODE\W*MONOCHROME", re.IGNORECASE)
+_COLOR_LOCK_RE = re.compile(r"\*\*[^\n]*?COLOR LOCK[^\n]*(?:\n(?!\n)[^\n]*)*")
+
+def apply_color_mode(prompt: str, scene_description: str) -> str:
+    """3.0.10 — se il riferimento è in bianco e nero mette il blocco in testa al prompt, sostituisce
+    il COLOR LOCK e porta la firma in grigio. Da chiamare DOPO review_and_fix(), che così non può
+    toglierlo. Con riferimenti a colori il prompt non cambia."""
+    if not scene_description or not _MONOCHROME_RE.search(scene_description):
+        return prompt
+    lock = (
+        "**⚠️ MONOCHROME LOCK — ABSOLUTE PRIORITY:** The entire image is strictly black and white: every "
+        "element, including skin, eyes, hair, beard, glasses, outfit, set, props and lighting, is rendered "
+        "only in neutral shades of black, white and grey. Every colour word or colour code in this prompt "
+        "describes only a grey tone. The colour reference photo is used for facial identity only."
+    )
+    if "Valeria Cross" in prompt:
+        lock += " The watermark text and its shoe icon are pale neutral grey."
+    prompt = _COLOR_LOCK_RE.sub(
+        lambda m: "**⚠️ COLOR LOCK — ABSOLUTE PRIORITY:** Black and white only, with the same grey "
+                  "values and contrast as the reference.", prompt)
+    prompt = prompt.replace("champagne cursive", "pale neutral grey cursive")
+    prompt = prompt.replace("Warm Hollywood vanity lighting", "Hollywood vanity lighting")
+    return f"{lock}\n\n{prompt}"
 
 _REALISM_SUBS = (
     (re.compile(r"\ba real photographed material\b", re.I), "the material in the original artwork"),
@@ -1661,6 +1687,8 @@ _ANALYZE_PROMPT = (
     "'neck and collarbone', 'covering both shoulders and upper back'), line density and level of detail. "
     "Describe it as a standalone visual design, independent of the wearer. "
     "If no markings are present on the skin: 'None.']\n\n"
+    "COLOR MODE: [Write exactly 'MONOCHROME' if the image is black and white or neutral greyscale, "
+    "otherwise exactly 'COLOR' (sepia and tinted images are COLOR).]\n\n"
     "COLOR PALETTE: [Dominant HEX codes with label.]\n\n"
     "BACKGROUND: [Every distinct background element as a standalone object — furniture, wall decor, "
     "hanging or suspended objects, shelved or displayed items, architectural features, natural elements "
